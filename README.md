@@ -74,6 +74,10 @@ Read the [methodology and limitations](docs/BEA_BENCHMARK.md).
 
 [Instrumented lagged-feature pilot](docs/ML_INTEGRATION.md) uses UCI Bike Sharing counts and explicitly simulated version delays. It captures exact feature references at construction, runs ODC before model inference, and exports portable receipts. The optional scikit-learn example has a separate CI workflow; no new core dependencies. Training is outside the audit scope.
 
+## Controlled baseline comparison (development)
+
+[Research benchmark](docs/RESEARCH_BENCHMARK.md) compares exact direct event-time and availability checks against the full declared-evidence contract, including split manifests and performance profiles. Results are controlled cases, not independent accuracy estimates.
+
 ## Ecosystem
 
 | Layer | Status | Purpose |

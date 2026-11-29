@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "scope": "Author-defined controlled cases, not independent validation. UCI timing is simulated.",
+  "uci": {
+    "timely": "PASS",
+    "old-version": "PASS",
+    "late-version": "BLOCK",
+    "late-parent": "BLOCK",
+    "unknown-receipt": "UNVERIFIED"
+  },
+  "contract": {
+    "future-observation": "BLOCK",
+    "future-schedule": "PASS",
+    "future-forecast": "PASS",
+    "minute-before": "BLOCK",
+    "minute-start": "UNVERIFIED",
+    "minute-end-minus-us": "UNVERIFIED",
+    "minute-end": "PASS",
+    "minute-parent-overlap": "UNVERIFIED",
+    "late-parent": "BLOCK",
+    "unknown-parent": "UNVERIFIED",
+    "proxy-in-local-mode": "UNVERIFIED",
+    "unused-late-version": "PASS",
+    "duplicate-id": "BLOCK",
+    "missing-parent": "BLOCK",
+    "cycle": "BLOCK",
+    "unknown-plus-late": "BLOCK",
+    "empty-scope": "UNVERIFIED",
+    "equal-exact-time": "PASS"
+  },
+  "split": {
+    "clean-disjoint": "PASS",
+    "late-label": "BLOCK",
+    "train-after-fit": "BLOCK",
+    "shared-group": "BLOCK",
+    "embargo": "BLOCK",
+    "unknown-label": "UNVERIFIED"
+  },
+  "operational": {
+    "invalid-bundle": "ERROR",
+    "over-budget": "ERROR"
+  }
+}
