@@ -144,7 +144,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "df9575556a938f6896a0d0f961d716fd700cc57eb4ee1d486967b644ba72ac17",
         "status": "PASS",
         "counts": {
@@ -154,7 +154,7 @@
         "decisions": 1,
         "findings": [],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "e36fcb2b78b10249dcd682cc749f71f2ce2b54406d6e5a18d0e2a4719019ab85"
+        "receipt_sha256": "1d4eae1b7bf94f87d9b88dd835f2bc2d1c214b97b03b68738d1134f1dde9d509"
       }
     },
     {
@@ -191,7 +191,7 @@
       "expected": "UNVERIFIED",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "701e0a3c462a959bf18a8b31fb9f0dfe0a3d618ae14b1d4a178bf971409dd1b7",
         "status": "UNVERIFIED",
         "counts": {
@@ -208,7 +208,7 @@
           }
         ],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "cd82fccf78f0fc3224196847523952f5f75b6de651c6db23dd5ba73badf971e8"
+        "receipt_sha256": "4354bfdd92001ff20f8fa63afc4fafb15d0098cf7b4bdae52df187cc106e23df"
       }
     },
     {
@@ -245,7 +245,7 @@
       "expected": "BLOCK",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "edcdaa15f6563a0caabe23caab2d83bc51f9cfd837f4a957edab8cf8874c1f8b",
         "status": "BLOCK",
         "counts": {
@@ -268,7 +268,7 @@
           }
         ],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "6f712f31a0b5a1fde0a4461e96ffdef79a0ab23a5de44aa09c4c4bb55a0a51f0"
+        "receipt_sha256": "f6669b935777680a7bd3cf6487b8deeee184fcd2e3953a570bb1b22594b15963"
       }
     },
     {
@@ -305,7 +305,7 @@
       "expected": "BLOCK",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "bc77f7f69635a0a17bcad463cb773cace0786a8b2379b98801248bf01f855653",
         "status": "BLOCK",
         "counts": {
@@ -328,7 +328,7 @@
           }
         ],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "cd24ab63bf76633a19d9bad0dc40a22319dbda9467e5e9a9cc0da2149cbbdd92"
+        "receipt_sha256": "e46b07cb2dd91012311f000aed9d35b443503eaf0d4994e6c6a84c0e271dce80"
       }
     },
     {
@@ -365,7 +365,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "3787c6b2238f93c4c67ec46651f39132f75f1fb7fc1430c73d4bd50d092d5085",
         "status": "PASS",
         "counts": {
@@ -375,7 +375,7 @@
         "decisions": 1,
         "findings": [],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "3f14c7f88c04379c5375474ada7be9c49112a4996b252e7a3d598f9b2e1b7297"
+        "receipt_sha256": "d1ae5625fc384198f9e4fa12a2184e405dfad5998f54a7d307bf064120e8ab19"
       }
     },
     {
@@ -412,7 +412,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "383622a70f84da5cfa44da7ac95ee71ebef9fb66149d3b05a4c6aad2be9e23ad",
         "status": "PASS",
         "counts": {
@@ -422,7 +422,7 @@
         "decisions": 1,
         "findings": [],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "c4826d9a1fed40b8ae45052a2cf3fc35d9ec5a24d2db74144c99ef988257e2fe"
+        "receipt_sha256": "9e70c55f3e4d30f2b9ddfc896f1c2928dae68a4f170bd8d667448051f3cd6ccc"
       }
     },
     {
@@ -459,7 +459,7 @@
       "expected": "UNVERIFIED",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "5f41d72423cd070d73c41a5d8be7dabeaf685ea4483aa974d96d51ba92ae0422",
         "status": "UNVERIFIED",
         "counts": {
@@ -476,7 +476,7 @@
           }
         ],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "5baff0e3f970557aa35ad8e4eb2586d4ed9960545e6a334bc50c57dd144a7095"
+        "receipt_sha256": "179b9f4c66c840626a273f1af73e7afe0acbda18205b557378bf1685d8c876dd"
       }
     },
     {
@@ -513,7 +513,7 @@
       "expected": "BLOCK",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "e70ec73d801c55d61845403bb2485d24aac5939a432794b08d35441cca27fc90",
         "status": "BLOCK",
         "counts": {
@@ -536,7 +536,7 @@
           }
         ],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "884763dbbfa004b259a5fe69c9edbfc3377722d06e03e68f466525bf9354bd9b"
+        "receipt_sha256": "52426cf3bc7a4c12764c8e050323bb57215e4cdcb4c7fad1f367602df2b7f3da"
       }
     },
     {
@@ -573,7 +573,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "f514e76a156b86522944bbac77a9444ddfb430cf4b7f2ec313438e545d96dd92",
         "status": "PASS",
         "counts": {
@@ -583,7 +583,7 @@
         "decisions": 1,
         "findings": [],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "8563766a84e71d872258a2734e8b886d66bc78643cfa128e73fce0b2c9e620a5"
+        "receipt_sha256": "58f7e21b2381c5095e3843139d49c1646e21a328232f2304a1efb5cfec3d544c"
       }
     },
     {
@@ -620,7 +620,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "56e025732ea7188bfd4422764016a3b9d716a0d2ea77495c6ecc9c2bf8daa642",
         "status": "PASS",
         "counts": {
@@ -630,7 +630,7 @@
         "decisions": 1,
         "findings": [],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "7f9e88867a55be5aa177d755678e941e44ce2611b420a67ca49bdb44c8f95a65"
+        "receipt_sha256": "8b9b46b73993fb7acbc8c860192dcd4f10e7a63f3b67cf21d2ccc28df818b197"
       }
     },
     {
@@ -667,7 +667,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "30b638dc0fa08c57f93ab0e2ae84a8004991115ca5ced3184b3daec582829c5c",
         "status": "PASS",
         "counts": {
@@ -677,7 +677,7 @@
         "decisions": 1,
         "findings": [],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "bc63c39ac493317dd46b7f9e59092d1a2fd7a4f69847f6c2f88a8d37b58b7c72"
+        "receipt_sha256": "ce33338eac13c20ff7afee89ab1d34de6393d2f2ff42a944376756a6a3e2445d"
       }
     },
     {
@@ -714,7 +714,7 @@
       "expected": "UNVERIFIED",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "24169f453b7d2255677eb5bce3d3eef42ea155121ca692059aecf02ebfd0840e",
         "status": "UNVERIFIED",
         "counts": {
@@ -731,7 +731,7 @@
           }
         ],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "6ea472d2fac286399c88a6fd4e799232058892f20a23d99a95a3f908aef9b11b"
+        "receipt_sha256": "f7c1b5f31253efdbfa65a3baf14826fefb1bc1567d606d4474c0cb6595ef7a71"
       }
     },
     {
@@ -768,7 +768,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "e4263969507d06e651389f4f5de5652a628e2a5dfa69f20ec4d4811b20f4ab60",
         "status": "PASS",
         "counts": {
@@ -778,7 +778,7 @@
         "decisions": 1,
         "findings": [],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "a55903011e37ca895afbda1c2000e606edb0f012fc7285812f6091e9066cc915"
+        "receipt_sha256": "7b056e4967f73fb63e5b9a43743d6932493bd14a29b1392269b1c99aaa903deb"
       }
     },
     {
@@ -815,7 +815,7 @@
       "expected": "UNVERIFIED",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "0377e7cd9db971a8aaa170dd3f48d4ab28306ce3a270c916b4a29bfa72828fa4",
         "status": "UNVERIFIED",
         "counts": {
@@ -832,7 +832,7 @@
           }
         ],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "8af7a7d59e10dc4fb0f8a04d267ebca50fecf4f3e52116e4b12eae46f7ba113e"
+        "receipt_sha256": "56e8e932209330e1e6f7b2d3816016b73632db688b1a51bf079930c52a4f4392"
       }
     },
     {
@@ -869,7 +869,7 @@
       "expected": "BLOCK",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "8c8b1df86344598df4c138e855e63cbdfbee3715162391e95c295bf2e4b5a69c",
         "status": "BLOCK",
         "counts": {
@@ -892,7 +892,7 @@
           }
         ],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "1bae2dec17ab2d10aecaae850f69e0c27749d4320f8a49bf6fa1f020896bf72a"
+        "receipt_sha256": "72f0916d9a1eac4bfbb453f9a1ceb686ba51ce686d40997c89daadd48a258162"
       }
     },
     {
@@ -929,7 +929,7 @@
       "expected": "BLOCK",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "a65e62b447e108d9e5d67b0b35b45672d478fb6c94651bd94ed17f70b12e185a",
         "status": "BLOCK",
         "counts": {
@@ -952,7 +952,7 @@
           }
         ],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "0669ca72309d94be57ff986d186902a78e70043549c1827e2ce1c099342f4efe"
+        "receipt_sha256": "048ef87600d7df7807e214a0e335325cdf744b9d06d9542d1362db5c53878b25"
       }
     },
     {
@@ -989,7 +989,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "1d5245d6b571da7635a59e40b4c6ca239fdcf29031c75791a78e034e27ec5691",
         "status": "PASS",
         "counts": {
@@ -999,7 +999,7 @@
         "decisions": 1,
         "findings": [],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "e1a19400577e7013a19be2a2f89d76798a7fe78f71ec131d4191754646f41177"
+        "receipt_sha256": "40a677661f2ca07397398914bc9e6d89337f292aa4c42d2e0b8ed4189d020b30"
       }
     },
     {
@@ -1036,7 +1036,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "c2856d4a55857e659fe720563a4ac824a71318837f25cd3a901a6f12adfab39e",
         "status": "PASS",
         "counts": {
@@ -1046,7 +1046,7 @@
         "decisions": 1,
         "findings": [],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "98ac11c4cc24c5f418d009f03d7e07ae0d76196ea5c80e3c643f9a8ba761a0c8"
+        "receipt_sha256": "58c5dd148d891e638556699cab5097c2db04fde1e6e40673ed044d337eb35594"
       }
     },
     {
@@ -1083,7 +1083,7 @@
       "expected": "UNVERIFIED",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "1047cc570509e99e4e5bff161c7f1baf373fe6168257ef16b699365b03b28a43",
         "status": "UNVERIFIED",
         "counts": {
@@ -1100,7 +1100,7 @@
           }
         ],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "acd946039d3dad071d54f8410909201d9a2eb1186da16c5736b24ae94d744a3f"
+        "receipt_sha256": "ce7595d81504b84f1665cc499d03d53a8102fe6babbfc47552fe2e076ee00b4f"
       }
     },
     {
@@ -1137,7 +1137,7 @@
       "expected": "BLOCK",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "c93b5e51ea7644ec8e4a895586813eaac86263749d2fc959af6d5ab436f6d6e0",
         "status": "BLOCK",
         "counts": {
@@ -1160,7 +1160,7 @@
           }
         ],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "656aa34a29a3dda0daf2d6e845bcf9fd972d2ef27074a04ae0bc1caf151a872c"
+        "receipt_sha256": "9affed3fabdcb7a66af6c641ef46b71fe94dfcd24d91985df290de94427b5a42"
       }
     },
     {
@@ -1197,7 +1197,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "2a06429ae7228e0e8ef35b2f4b644a74dc6c3d1492d81c0fa709db49f4131a5d",
         "status": "PASS",
         "counts": {
@@ -1207,7 +1207,7 @@
         "decisions": 1,
         "findings": [],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "ce2694d6f535059b43a3feed493896325fe2b94986828e4e6a30f04d88470041"
+        "receipt_sha256": "c0a3d78ba55045c4c97b554a5df2ba091196102bf45bb0798bd48001b9dab84c"
       }
     },
     {
@@ -1244,7 +1244,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "4922df04494b38e85616892e672e4542a7c963b324526bcbf85e1fd301ca2c20",
         "status": "PASS",
         "counts": {
@@ -1254,7 +1254,7 @@
         "decisions": 1,
         "findings": [],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "032b2652b4586b2c19aa38b69192e6e8af54f683702d947fa8678505774c75f8"
+        "receipt_sha256": "9b7eeeb32d50fa513087acfec2b26be5cebc1ae078179a20166db75f67f8dd25"
       }
     },
     {
@@ -1291,7 +1291,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "a2b83a53a1e4425793109330a2ce10c7344829ec00ab833432a78e12129081ce",
         "status": "PASS",
         "counts": {
@@ -1301,7 +1301,7 @@
         "decisions": 1,
         "findings": [],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "66c74890188670687925fd42aaff3a1437230aa8657a4ef857a9c274f58aa476"
+        "receipt_sha256": "be4d33daac0fc576b7d67988e1ed3c82d44f8a313e62eea84528e785138f4bee"
       }
     },
     {
@@ -1338,7 +1338,7 @@
       "expected": "UNVERIFIED",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.3",
+        "policy": "temporal-evidence-v0.4",
         "input_sha256": "71a7f3627545d485ac6f58e68da07a92cfa496b68b5db38f189467436fee5f9b",
         "status": "UNVERIFIED",
         "counts": {
@@ -1355,7 +1355,7 @@
           }
         ],
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "9ff41f9d2cc7514f39769b29951e0f01f25b5b42455ebab46de8fe061d8d05f1"
+        "receipt_sha256": "157323d3dce9f4876a4a96c4a0ac5cb5985f915e80332e261071d4110a4380cf"
       }
     }
   ],

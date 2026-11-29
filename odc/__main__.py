@@ -1,7 +1,9 @@
 import argparse, json, sys, math
 from pathlib import Path
 from html import escape
-from .core import audit, replay, verify, split_check
+from .core import audit, replay, split_check, digest
+
+MAX_INPUT_BYTES = 32*1024*1024
 
 def load(path):
     def pairs(items):
@@ -12,7 +14,7 @@ def load(path):
         return result
     def invalid(value): raise ValueError('invalid number: '+value)
     p=Path(path)
-    if p.stat().st_size > 32*1024*1024: raise ValueError('input exceeds 32 MiB')
+    if p.stat().st_size > MAX_INPUT_BYTES: raise ValueError('input exceeds 32 MiB')
     def finite(value):
         result=float(value)
         if not math.isfinite(result): raise ValueError('nonfinite number')
@@ -26,18 +28,25 @@ def html_report(receipt):
 
 def main(argv=None):
     p=argparse.ArgumentParser(prog='odc'); sub=p.add_subparsers(dest='command',required=True)
-    for cmd in ('audit','replay','verify','split-check','report'):
+    for cmd in ('audit','replay','verify','verify-export','split-check','report'):
         s=sub.add_parser(cmd); s.add_argument('input'); s.add_argument('-o','--output')
         if cmd=='replay': s.add_argument('decision_id')
         if cmd=='verify': s.add_argument('receipt')
     args=p.parse_args(argv)
     try:
         data=load(args.input)
-        if args.command=='verify': result={'verified':verify(data,load(args.receipt))}; status='PASS' if result['verified'] else 'BLOCK'
+        if args.command in ('verify', 'verify-export'):
+            bundle, receipt = (data, load(args.receipt)) if args.command == 'verify' else (data['bundle'], data['receipt'])
+            recomputed = audit(bundle)
+            verified = digest(recomputed) == digest(receipt)
+            result = {'verified': verified, 'audit_status': recomputed['status'] if verified else None}
+            status = 'PASS' if verified else 'BLOCK'
         elif args.command=='split-check': result=split_check(data); status=result['status']
         elif args.command=='replay': result=replay(data,args.decision_id); status=result['receipt']['status']
         else: result=audit(data); status=result['status']
         output=html_report(result) if args.command=='report' else json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+'\n'
+        if args.command == 'replay' and len(output.encode('utf-8')) > MAX_INPUT_BYTES:
+            raise ValueError('replay export exceeds verification input limit')
         if args.output: Path(args.output).write_text(output,encoding='utf-8')
         else: print(output,end='')
         return {'PASS':0,'BLOCK':2,'UNVERIFIED':3}[status]

@@ -2,9 +2,9 @@
 
 **Could you have known it then?**
 
-A local-first toolkit for checking whether the evidence behind an AI or ML decision was available at its declared cutoff. Open Decision Core audits exact versions, lineage and historical split manifests, then produces deterministic, reproducible receipts.
+A local-first toolkit for checking whether the exact evidence versions declared for an ML run or decision were available at its cutoff. It does not prove what the model actually consumed. Open Decision Core audits exact versions, lineage and historical split manifests, then produces deterministic, reproducible receipts.
 
-**MVP v0.3.0** · Python 3.10+ · No runtime dependencies · No API keys
+**v0.4 development (unreleased)** · Python 3.10+ · No runtime dependencies · No API keys
 
 [Project website (local preview)](site/index.html) · [Interactive BEA demo](examples/bea/index.html) · [Evidence contract](docs/CONTRACT.md) · [Roadmap](docs/ROADMAP.md)
 
@@ -44,7 +44,16 @@ assert verify(bundle, receipt)
 print(receipt['status'])
 ```
 
-Other commands: `python -m odc replay examples/demo.json timely`, `python -m odc report examples/demo.json -o report.html`, and `python -m odc split-check manifest.json`. See the contract for input format. Receipt policy `temporal-evidence-v0.3` is versioned; use the original version to verify older receipts.
+Portable replay (the original file is not needed for verification):
+
+```sh
+python -m odc replay examples/demo.json timely -o replay.json
+python -m odc verify-export replay.json
+```
+
+Verification success means the receipt is reproducible, even if its audit verdict is BLOCK or UNVERIFIED. The export contains the full evidence registry and the selected decision, not a replay of model execution.
+
+Other commands: `python -m odc report examples/demo.json -o report.html`, and `python -m odc split-check manifest.json`. See the contract for input format. Receipt policy `temporal-evidence-v0.4` is versioned; use the original [v0.3.0 tag](https://github.com/Shaulska/open-decision-core/tree/v0.3.0) to verify older receipts.
 
 ## Real-data case study
 

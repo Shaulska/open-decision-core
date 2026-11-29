@@ -1,4 +1,4 @@
-# BEA vintage replay: controlled real-data case study (v0.3)
+# BEA vintage replay: controlled real-data case study (v0.4 development)
 
 ## Question
 Can a declared decision use a particular version of a previously observed value at the specified cutoff? This demonstration is a temporal audit, not a forecasting backtest. The dates of decisions and their choice of version are constructed test cases; no actual historical decision is alleged.
@@ -18,7 +18,7 @@ python -m odc.demo examples/bea/releases.json -o examples/bea/index.html
 python -m unittest discover -s tests -v
 ```
 
-Open the generated HTML locally; controls select actual precomputed Python receipts and display exact evidence versions. Export includes the bundle and receipt; preserve Python JSON numeric representation (3.0 versus 3). To verify, load the export using Python and call `odc.verify(export['bundle'], export['receipt'])`. The data is not submitted anywhere. The checked-in artifacts are tested for deterministic reproduction.
+Open the generated HTML locally; controls select actual precomputed Python receipts and display exact evidence versions. Export includes the bundle and receipt; preserve Python JSON numeric representation (3.0 versus 3). To verify, run `python -m odc verify-export odc-audit-case.json` or call `odc.verify(export['bundle'], export['receipt'])`. The data is not submitted anywhere. The checked-in artifacts are tested for deterministic reproduction.
 
 ## Result and limitations
 24/24 expected outcomes matched (12 PASS, 6 BLOCK, 6 UNVERIFIED). Six releases, 24 correlated designed cases, not 24 independent data observations. This does not estimate general sensitivity/specificity, predictive benefit, real-world event timing, or authenticity. There is no fitting, model selection, accuracy comparison or independent holdout. A PASS is consistency with supplied release metadata under the policy only. Independent source authentication and larger external benchmarks remain future work.

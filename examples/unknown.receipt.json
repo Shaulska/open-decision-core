@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy": "temporal-evidence-v0.3",
+  "policy": "temporal-evidence-v0.4",
   "input_sha256": "56089a72abf1d49cbc1faa48efe614782a7d831e0c55c7d0d79c4d77ef058cbf",
   "status": "UNVERIFIED",
   "counts": {
@@ -23,5 +23,5 @@
     }
   ],
   "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-  "receipt_sha256": "5ccedbb8e5114da9c1ecaf4673d74eee536e8a90f0b010bd128b0653f7a7ca13"
+  "receipt_sha256": "7ffaf3032c69aa84f53d85c3cf8ec689051505a262a68536c8631992c0bd1a5f"
 }
