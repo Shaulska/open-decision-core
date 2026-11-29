@@ -40,6 +40,8 @@ jobs:
           assert s['counts'] == {'PASS':6,'BLOCK':6,'UNVERIFIED':3}
           assert s['predictions'] == 6
           assert all((r['predicted'] is not None)==(r['actual']=='PASS') for r in s['results'])
+          print('Selected:', s['selected_cutoffs'])
+          print('Incomplete candidates:', s['excluded_candidates'])
           print('15 verified artifacts; 6 eligible predictions; 9 withheld')
           PY
       - uses: actions/upload-artifact@v4

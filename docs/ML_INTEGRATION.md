@@ -23,7 +23,7 @@ Use Python 3.12 for the optional model environment; the core retains no runtime 
     python -m pip install scikit-learn==1.7.2 numpy==2.2.6 scipy==1.15.3 joblib==1.5.2 threadpoolctl==3.6.0
     curl --fail --location 'https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip' -o bike.zip
     python -m examples.ml_lagged --archive bike.zip --out pilot-uci
-    python -m odc verify-export pilot-uci/20110125T12-late-parent.json
+    for file in pilot-uci/*-late-parent.json; do python -m odc verify-export "$file"; done
 
 The last command succeeds for a reproducible BLOCK. It is not an audit PASS.
 No network or model dependency for the test-only path:
@@ -41,8 +41,7 @@ missing receipt metadata. All bundles explicitly identify the simulated timing.
 No claim that UCI had these exact versions, clocks or capture times in 2011.
 
 A producer selects exact hourly rows for lags 1, 2, 3 and 24, skipping no
-missing hours: unavailable exact lags fail the selected case, rather than
-silently substituting another hour or zero. The same producer calculates a
+missing hours: unavailable exact lags exclude the candidate before the audit, rather than silently substituting another hour or zero. A missing lag in a selected case still fails. The same producer calculates a
 three-hour trailing mean and emits the actual feature records and parent IDs.
 The model vector is read from those registered feature records; no future
 target, weather or target components are included. ODC runs before predict.
@@ -51,8 +50,7 @@ Decision Policy implementation or action authorization.
 
 HistGradientBoostingRegressor fits on complete lag vectors with target hours
 ending no later than 2011-01-21 00:00; training is explicitly outside this audit
-scope. The experiment uses three fixed noon forecast cutoffs Jan 25–27 and
-five paired scenarios per cutoff. All five use exactly the same numeric
+scope. The experiment uses the first three complete noon forecast cutoffs in Jan 25–31, 2011 and five paired scenarios per cutoff. Eligibility requires the target hour and all exact lag hours to be present; only row membership, not counts or audit outcomes, determines selection. The summary records selected cutoffs and all incomplete candidate dates. The initial attempt at fixed Jan 25–27 cutoffs failed because at least one target hour was absent; the revised completeness rule was recorded before the second run, not an untouched holdout. All five use exactly the same numeric
 feature vector. The model is merely an integration consumer; no accuracy
 comparison, backtest result or calibrated decision risk is reported.
 

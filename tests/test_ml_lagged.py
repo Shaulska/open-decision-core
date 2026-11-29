@@ -4,7 +4,7 @@ import tempfile
 import unittest
 import zipfile
 
-from examples.ml_lagged import CASES, CUTOFFS, HOUR, materialize, read_archive, run, synthetic_rows
+from examples.ml_lagged import CASES, CANDIDATES, CUTOFFS, HOUR, materialize, read_archive, run, select_cutoffs, synthetic_rows
 from odc import audit, verify
 
 
@@ -45,6 +45,16 @@ class LaggedIntegrationTests(unittest.TestCase):
             for item in summary["results"]:
                 artifact = json.loads((Path(tmp) / item["artifact"]).read_text())
                 self.assertTrue(verify(artifact["bundle"], artifact["receipt"]))
+
+    def test_cutoff_selection_by_membership_not_values(self):
+        rows = synthetic_rows()
+        del rows[CANDIDATES[0]]
+        del rows[CANDIDATES[1] - HOUR]
+        chosen, excluded = select_cutoffs(rows)
+        self.assertEqual(chosen, list(CANDIDATES[2:5]))
+        self.assertEqual(len(excluded), 2)
+        changed = {k: (0, v[1]) for k, v in rows.items()}
+        self.assertEqual(select_cutoffs(changed), (chosen, excluded))
 
     def test_unpinned_csv_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

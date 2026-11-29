@@ -22,7 +22,8 @@ CASES = {
     "late-parent": "BLOCK",
     "unknown-receipt": "UNVERIFIED",
 }
-CUTOFFS = tuple(datetime(2011, 1, day, 12, tzinfo=CLOCK) for day in (25, 26, 27))
+CANDIDATES = tuple(datetime(2011, 1, day, 12, tzinfo=CLOCK) for day in range(25, 32))
+CUTOFFS = CANDIDATES[:3]  # synthetic fixture has every hour
 FIT_AT = datetime(2011, 1, 21, tzinfo=CLOCK)
 FEATURE_NAMES = ("lag_1h", "lag_2h", "lag_3h", "lag_24h", "mean_3h")
 
@@ -57,6 +58,20 @@ def synthetic_rows():
 def lag_values(rows, target):
     """Exact-hour lookup; missing source hours are not zeros or adjacent rows."""
     return [rows[target - lag * HOUR][0] for lag in LAGS]
+
+
+def select_cutoffs(rows):
+    """First three complete noon candidates in a fixed window; no verdict/value selection."""
+    selected, excluded = [], []
+    for cutoff in CANDIDATES:
+        missing = [stamp(t) for t in [cutoff, *(cutoff - lag * HOUR for lag in LAGS)] if t not in rows]
+        if missing:
+            excluded.append(dict(cutoff=stamp(cutoff), missing_hours=missing))
+        elif len(selected) < 3:
+            selected.append(cutoff)
+    if len(selected) != 3:
+        raise ValueError("fewer than three complete noon candidates: " + json.dumps(excluded))
+    return selected, excluded
 
 
 def feature_vector(values):
@@ -176,9 +191,8 @@ def run(rows, output, synthetic=False, with_model=True):
     output.mkdir(parents=True, exist_ok=True)
     model, ntrain, version = train_model(rows) if with_model else (None, None, None)
     results = []
-    for cutoff in CUTOFFS:
-        if cutoff not in rows:
-            raise ValueError("predeclared target hour absent; do not silently substitute")
+    cutoffs, excluded = select_cutoffs(rows)
+    for cutoff in cutoffs:
         reference_vector = None
         for scenario, expected in CASES.items():
             vector, bundle = materialize(rows, cutoff, scenario, synthetic)
@@ -203,6 +217,7 @@ def run(rows, output, synthetic=False, with_model=True):
                    model="HistGradientBoostingRegressor" if with_model else None,
                    sklearn_version=version, training_rows=ntrain,
                    fit_at=stamp(FIT_AT), feature_names=list(FEATURE_NAMES),
+                   selected_cutoffs=[stamp(c) for c in cutoffs], excluded_candidates=excluded,
                    cases=len(results), matched=sum(r["expected"] == r["actual"] for r in results),
                    counts={s: sum(r["actual"] == s for r in results) for s in ("PASS", "BLOCK", "UNVERIFIED")},
                    predictions=sum(r["predicted"] is not None for r in results), results=results)
