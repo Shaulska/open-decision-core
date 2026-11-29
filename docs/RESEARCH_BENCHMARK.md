@@ -77,3 +77,23 @@ Both baselines may be sufficient in a fully instrumented pipeline; ODC cannot
 recover undeclared inputs or independently establish timestamps. A reproducible
 BLOCK is not PASS. Real external review, independent data collection and
 comparisons with named products are outside this experiment.
+
+## Recorded CI result — 2026-11-29
+
+[Run 46273810362](https://github.com/Shaulska/open-decision-core/actions/runs/46273810362), [recorded summary](../examples/research_results.json), commit `47ac38920ebed669c37c0de30ffb1bae07474011`. Python 3.12.16. Both synthetic and pinned UCI runs passed; full reports are in the workflow artifact (retention-limited). Expected labels: 12 PASS, 17 BLOCK, 10 UNVERIFIED. Two additional operational errors were rejected.
+
+| Method | Exact matches / 39 | PASS on known BLOCK / 17 | PASS on expected UNVERIFIED / 10 | BLOCK on expected PASS / 12 |
+|---|---:|---:|---:|---:|
+| Event only | 16 | 14 | 9 | 0 |
+| Availability only | 22 | 9 | 8 | 0 |
+| ODC | 39 | 0 | 0 | 0 |
+
+All three accepted the 12 clean cases; the difference in this deliberately constructed suite is missed violations and unacknowledged unknowns, not model accuracy. Availability-only caught eight of seventeen known violations, including direct lateness; ODC's added checks address indirect lineage, minute ambiguity, mode and split constraints. The two baselines are deliberately limited scripts, not representative of all existing tools.
+
+| Profile | Evidence | Decisions | Median audit ms | Traced Python peak bytes |
+|---|---:|---:|---:|---:|
+| wide | 1000 | 1 | 12.521 | 913332 |
+| shared | 1000 | 1 | 14.43 | 925306 |
+| many-decisions | 200 | 100 | 176.228 | 472762 |
+
+Single hosted CI run, three repeats per profile. No general latency guarantee. The recorded summary is an observation, not a deterministic performance golden file.
