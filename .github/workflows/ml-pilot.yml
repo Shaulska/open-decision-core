@@ -1,0 +1,50 @@
+name: ML integration pilot
+on:
+  pull_request:
+    paths:
+      - 'examples/ml_lagged.py'
+      - 'tests/test_ml_lagged.py'
+      - 'odc/**'
+      - '.github/workflows/ml-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install scikit-learn==1.7.2 numpy==2.2.6 scipy==1.15.3 joblib==1.5.2 threadpoolctl==3.6.0
+      - name: Offline smoke test with synthetic inputs
+        run: python -m examples.ml_lagged --synthetic --out pilot-synthetic
+      - name: Download official UCI archive
+        run: curl --fail --location --retry 2 --max-time 90 --max-filesize 4194304 'https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip' -o bike.zip
+      - name: Real-data controlled pilot
+        run: python -m examples.ml_lagged --archive bike.zip --out pilot-uci
+      - name: Verify exported receipts without original dataset
+        run: |
+          rm bike.zip
+          for file in pilot-uci/2011*.json; do python -m odc verify-export "$file" || exit 1; done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path('pilot-uci/summary.json').read_text())
+          assert s['matched'] == 15
+          assert s['counts'] == {'PASS':6,'BLOCK':6,'UNVERIFIED':3}
+          assert s['predictions'] == 6
+          assert all((r['predicted'] is not None)==(r['actual']=='PASS') for r in s['results'])
+          print('15 verified artifacts; 6 eligible predictions; 9 withheld')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ml-pilot-results
+          path: |
+            pilot-synthetic/
+            pilot-uci/

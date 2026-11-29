@@ -70,6 +70,10 @@ python -m unittest discover -s tests -v
 
 Read the [methodology and limitations](docs/BEA_BENCHMARK.md).
 
+## Controlled ML integration (development)
+
+[Instrumented lagged-feature pilot](docs/ML_INTEGRATION.md) uses UCI Bike Sharing counts and explicitly simulated version delays. It captures exact feature references at construction, runs ODC before model inference, and exports portable receipts. The optional scikit-learn example has a separate CI workflow; no new core dependencies. Training is outside the audit scope.
+
 ## Ecosystem
 
 | Layer | Status | Purpose |
