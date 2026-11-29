@@ -2,11 +2,11 @@
 
 **Could you have known it then?**
 
-A local-first toolkit for checking whether the evidence behind an AI or ML decision was available at its declared cutoff. Open Decision Core audits exact versions, lineage and historical split manifests, then produces deterministic, reproducible receipts.
+A local-first toolkit for checking whether the exact evidence versions declared for an ML run or decision were available at its cutoff. It does not prove what the model actually consumed. Open Decision Core audits exact versions, lineage and historical split manifests, then produces deterministic, reproducible receipts.
 
-**MVP v0.3.0** · Python 3.10+ · No runtime dependencies · No API keys
+**Experimental MVP v0.4.0** · Python 3.10+ · No runtime dependencies · No API keys
 
-[Project website (local preview)](site/index.html) · [Interactive BEA demo](examples/bea/index.html) · [Evidence contract](docs/CONTRACT.md) · [Roadmap](docs/ROADMAP.md)
+[Project website](https://shaulska.github.io/open-decision-core/) · [Local preview](site/index.html) · [Interactive BEA demo](examples/bea/index.html) · [Evidence contract](docs/CONTRACT.md) · [Roadmap](docs/ROADMAP.md)
 
 ## Why it matters
 
@@ -20,12 +20,20 @@ An event date is not the date its data became available. A revised value may acc
 
 ## Try it in one minute
 
-From a checkout of the repository:
+Use Python 3.10+ and a checkout of the experimental v0.4.0 release (or the corresponding source commit):
+
+```sh
+git clone https://github.com/Shaulska/open-decision-core.git
+cd open-decision-core
+# For a reproducible release checkout, use git checkout v0.4.0 once the tag is published.
+```
+
+Run each command independently (the negative examples deliberately return nonzero):
 
 ```sh
 python -m odc audit examples/timely.json
-python -m odc audit examples/future-revision.json
-python -m odc audit examples/unknown.json
+python -m odc audit examples/future-revision.json  # expected exit 2
+python -m odc audit examples/unknown.json          # expected exit 3
 python -m odc verify examples/demo.json examples/demo.receipt.json
 ```
 
@@ -44,7 +52,16 @@ assert verify(bundle, receipt)
 print(receipt['status'])
 ```
 
-Other commands: `python -m odc replay examples/demo.json timely`, `python -m odc report examples/demo.json -o report.html`, and `python -m odc split-check manifest.json`. See the contract for input format. Receipt policy `temporal-evidence-v0.3` is versioned; use the original version to verify older receipts.
+Portable replay (the original file is not needed for verification):
+
+```sh
+python -m odc replay examples/demo.json timely -o replay.json
+python -m odc verify-export replay.json
+```
+
+Verification success means the receipt is reproducible, even if its audit verdict is BLOCK or UNVERIFIED. The export contains the full evidence registry and the selected decision, not a replay of model execution.
+
+Other commands: `python -m odc report examples/demo.json -o report.html`, and `python -m odc split-check manifest.json`. See the contract for input format. Receipt policy `temporal-evidence-v0.4` is versioned; use the original [v0.3.0 tag](https://github.com/Shaulska/open-decision-core/tree/v0.3.0) to verify older receipts.
 
 ## Real-data case study
 
@@ -60,6 +77,14 @@ python -m unittest discover -s tests -v
 ```
 
 Read the [methodology and limitations](docs/BEA_BENCHMARK.md).
+
+## Controlled ML integration
+
+[Instrumented lagged-feature pilot](docs/ML_INTEGRATION.md) uses UCI Bike Sharing counts and explicitly simulated version delays. It captures exact feature references at construction, runs ODC before model inference, and exports portable receipts. The optional scikit-learn example has a separate CI workflow; no new core dependencies. Training is outside the audit scope. A successful pinned-data CI run produced 15/15 expected verdicts (6 PASS, 6 BLOCK, 3 UNVERIFIED), six predictions, and 15 independently recomputable exported artifacts. [Run and artifacts](https://github.com/Shaulska/open-decision-core/actions/runs/46269558714).
+
+## Controlled baseline comparison
+
+[Research benchmark](docs/RESEARCH_BENCHMARK.md) compares exact direct event-time and availability checks against the full declared-evidence contract, including split manifests and performance profiles. On the 39 authored cases, event-only matched 16, availability-only matched 22, and ODC matched 39. All accepted the 12 clean cases; differences were missed violations and unresolved evidence. The 39 include the 15 UCI cases; do not add them as independent observations. [Recorded results](examples/research_results.json) · [CI run](https://github.com/Shaulska/open-decision-core/actions/runs/46273810362). Results are controlled cases, not independent accuracy estimates.
 
 ## Ecosystem
 
@@ -77,4 +102,4 @@ PASS is not proof of source truth, historical existence, predictive accuracy, se
 
 [Contributing](CONTRIBUTING.md) · [Security and limitations](SECURITY.md) · [Release audit](docs/RELEASE_AUDIT.md) · [Launch checklist](docs/LAUNCH_CHECKLIST.md)
 
-The project code and original documentation are licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for data attribution. This is an experimental MVP, not a production security guarantee. External adoption and independent validation are not established. Package name remains provisional; not published on PyPI. For reproducible feedback, open a [GitHub issue](https://github.com/Shaulska/open-decision-core/issues/new).
+The project code and original documentation are licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for data attribution. This is an experimental MVP, not a production security guarantee. External adoption and independent validation are not established. Package name remains provisional; not published on PyPI. Want to try your own cutoff? Follow the [10-minute external pilot](docs/EXTERNAL_PILOT.md) and share a reproducible, non-sensitive [GitHub issue](https://github.com/Shaulska/open-decision-core/issues/new). Independent feedback is welcome and not yet established.

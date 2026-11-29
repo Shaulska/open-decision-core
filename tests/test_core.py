@@ -33,7 +33,7 @@ class AuditTests(unittest.TestCase):
     def test_duplicate_conflict(self):
         b=fixture(); b['evidence'].append(dict(b['evidence'][0],value=0)); self.check(b,'CONFLICTING_ID','BLOCK')
     def test_duplicate_identical(self):
-        b=fixture(); b['evidence'].append(copy.deepcopy(b['evidence'][0])); self.assertEqual(audit(b)['status'],'PASS')
+        b=fixture(); b['evidence'].append(copy.deepcopy(b['evidence'][0])); self.check(b,'DUPLICATE_EVIDENCE_ID','BLOCK')
     def test_duplicate_version(self):
         b=fixture(); b['evidence'].append(dict(b['evidence'][0],id='b')); self.check(b,'DUPLICATE_VERSION_KEY','BLOCK')
     def test_exact_revision(self):

@@ -25,6 +25,23 @@ def timestamp(value):
     return parsed.astimezone(timezone.utc)
 
 
+def time_order(left, right, left_minute=False, right_minute=False):
+    """Classify declared left <= right for points or half-open minute intervals."""
+    left_end = left + timedelta(minutes=1) if left_minute else left
+    right_end = right + timedelta(minutes=1) if right_minute else right
+    if left_end <= right:
+        return 'PASS'
+    if left > right_end or (right_minute and left == right_end):
+        return 'BLOCK'
+    return 'UNVERIFIED'
+
+
+def minute_publication(row):
+    return (row.get('precision') == 'MINUTE'
+            and row.get('availability_kind') == 'PROVIDER_PUBLISHED'
+            and row.get('received_at') is None)
+
+
 def identity(value):
     return isinstance(value, str) and bool(value.strip())
 
@@ -48,8 +65,9 @@ def audit(bundle):
             finding('INVALID_EVIDENCE_ID', 'BLOCK', None); continue
         rid = row['id']
         if rid in evidence:
-            if digest(row) != digest(evidence[rid]):
-                conflicted.add(rid); finding('CONFLICTING_ID', 'BLOCK', rid)
+            conflicted.add(rid)
+            code = 'DUPLICATE_EVIDENCE_ID' if digest(row) == digest(evidence[rid]) else 'CONFLICTING_ID'
+            finding(code, 'BLOCK', rid)
             continue
         evidence[rid] = row
         key = tuple(row.get(k) for k in ('source','entity','feature','version'))
@@ -101,7 +119,7 @@ def audit(bundle):
                 finding('FUTURE_OBSERVATION','BLOCK',rid,did)
             if usage == 'OBSERVATION' and 'event_time' not in times:
                 finding('UNKNOWN_EVENT_TIME','UNVERIFIED',rid,did)
-            minute_proxy = row.get('precision') == 'MINUTE' and kind == 'PROVIDER_PUBLISHED' and row.get('received_at') is None
+            minute_proxy = minute_publication(row)
             if row.get('precision') != 'SECOND' and not minute_proxy:
                 finding('UNSUPPORTED_PRECISION','UNVERIFIED',rid,did)
             if minute_proxy:
@@ -110,7 +128,7 @@ def audit(bundle):
                         start = times[field]
                         if start.second or start.microsecond:
                             finding('INVALID_MINUTE_BOUNDARY','BLOCK',rid,did)
-                        elif start <= cutoff < start + timedelta(minutes=1):
+                        elif time_order(start, cutoff, left_minute=True) == 'UNVERIFIED':
                             finding('WITHIN_PUBLICATION_MINUTE','UNVERIFIED',rid,did)
             if kind not in ('OBSERVED','PROVIDER_PUBLISHED'):
                 finding('AVAILABILITY_UNVERIFIED','UNVERIFIED',rid,did)
@@ -129,11 +147,11 @@ def audit(bundle):
             if usage == 'OBSERVATION' and 'event_time' in times:
                 before, uncertain = False, False
                 for field in ('published_at','received_at','available_at'):
-                    if field not in times or times['event_time'] <= times[field]: continue
-                    if minute_proxy and field != 'received_at' and times['event_time'] < times[field]+timedelta(minutes=1):
-                        uncertain = True
-                    else:
-                        before = True
+                    if field not in times: continue
+                    order = time_order(times['event_time'], times[field],
+                                       right_minute=minute_proxy and field != 'received_at')
+                    before |= order == 'BLOCK'
+                    uncertain |= order == 'UNVERIFIED'
                 if before: finding('OBSERVATION_BEFORE_EVENT','BLOCK',rid,did)
                 if uncertain: finding('OBSERVATION_TIME_ORDER_UNVERIFIED','UNVERIFIED',rid,did)
             if not identity(row.get('source_ref')): finding('MISSING_SOURCE_REF','UNVERIFIED',rid,did)
@@ -149,21 +167,21 @@ def audit(bundle):
                     try:
                         parent_start = timestamp(parent_row.get('available_at'))
                         child_start = times['available_at']
-                        parent_minute = parent_row.get('precision') == 'MINUTE'
-                        child_minute = minute_proxy
-                        if parent_start > child_start and (not child_minute or parent_start >= child_start + timedelta(minutes=1)):
-                            finding('DERIVED_BEFORE_PARENT','BLOCK',rid,did)
-                        elif (parent_minute and parent_start <= child_start < parent_start + timedelta(minutes=1)) or (child_minute and child_start < parent_start < child_start + timedelta(minutes=1)):
-                            finding('LINEAGE_TIME_ORDER_UNVERIFIED','UNVERIFIED',rid,did)
+                        parent_minute = minute_publication(parent_row)
                     except (KeyError,ValueError,TypeError,OverflowError):
-                        pass
+                        continue
+                    order = time_order(parent_start, child_start, parent_minute, minute_proxy)
+                    if order == 'BLOCK':
+                        finding('DERIVED_BEFORE_PARENT','BLOCK',rid,did)
+                    elif order == 'UNVERIFIED':
+                        finding('LINEAGE_TIME_ORDER_UNVERIFIED','UNVERIFIED',rid,did)
             active.remove(rid); done.add(rid)
         for rid in refs: visit(rid)
     if not decisions: finding('NO_DECISIONS','UNVERIFIED',None)
     findings.sort(key=lambda f: (f['decision'] or '',f['record'] or '',f['code'],f['status']))
     counts = {s:sum(f['status']==s for f in findings) for s in ('BLOCK','UNVERIFIED')}
     status = 'BLOCK' if counts['BLOCK'] else 'UNVERIFIED' if counts['UNVERIFIED'] else 'PASS'
-    result = dict(schema_version=1,policy='temporal-evidence-v0.3',input_sha256=digest(bundle),status=status,counts=counts,decisions=len(decisions),findings=findings,scope='Declared temporal evidence only; no source authentication, predictive validation or action authorization.')
+    result = dict(schema_version=1,policy='temporal-evidence-v0.4',input_sha256=digest(bundle),status=status,counts=counts,decisions=len(decisions),findings=findings,scope='Declared temporal evidence only; no source authentication, predictive validation or action authorization.')
     return dict(result,receipt_sha256=digest(result))
 
 
@@ -196,7 +214,9 @@ def replay(bundle, decision_id):
         for row in indexed.get(rid, []):
             parents=row.get('parents')
             if isinstance(parents,list): pending.extend(p for p in parents if identity(p))
-    return dict(decision=matches[0],evidence=[r for r in bundle['evidence'] if isinstance(r,dict) and identity(r.get('id')) and r['id'] in ids],receipt=receipt)
+    return dict(bundle=scoped, decision=matches[0],
+                evidence=[r for r in bundle['evidence'] if isinstance(r,dict) and identity(r.get('id')) and r['id'] in ids],
+                receipt=receipt)
 
 
 def split_check(manifest):

@@ -1,0 +1,29 @@
+name: Research benchmark
+on:
+  pull_request:
+    paths:
+      - 'examples/research*'
+      - 'examples/ml_lagged.py'
+      - 'tests/test_research_benchmark.py'
+      - 'odc/**'
+      - '.github/workflows/research-benchmark.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m examples.research_benchmark --synthetic --out research/synthetic.json
+      - run: curl --fail --location --retry 2 --max-time 90 --max-filesize 4194304 'https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip' -o bike.zip
+      - run: python -m examples.research_benchmark --archive bike.zip --profile --out research/uci.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-benchmark-results
+          path: research/

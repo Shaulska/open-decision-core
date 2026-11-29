@@ -1,0 +1,170 @@
+{
+  "source_commit": "47ac38920ebed669c37c0de30ffb1bae07474011",
+  "workflow_run": "https://github.com/Shaulska/open-decision-core/actions/runs/46273810362",
+  "recorded_at": "2026-11-29",
+  "dataset": "UCI-275",
+  "manifest_sha256": "19359c19a94c6fbcf9b307bb272cd65b2371c18f8ad303158ae1064417dafee3",
+  "python": "3.12.16",
+  "selected_cutoffs": [
+    "2011-01-25T12:00:00-05:00",
+    "2011-01-26T12:00:00-05:00",
+    "2011-01-29T12:00:00-05:00"
+  ],
+  "excluded_candidates": [
+    {
+      "cutoff": "2011-01-27T12:00:00-05:00",
+      "missing_hours": [
+        "2011-01-27T12:00:00-05:00",
+        "2011-01-27T11:00:00-05:00",
+        "2011-01-27T10:00:00-05:00",
+        "2011-01-27T09:00:00-05:00"
+      ]
+    },
+    {
+      "cutoff": "2011-01-28T12:00:00-05:00",
+      "missing_hours": [
+        "2011-01-27T12:00:00-05:00"
+      ]
+    }
+  ],
+  "case_count": 39,
+  "expected": {
+    "PASS": 12,
+    "BLOCK": 17,
+    "UNVERIFIED": 10
+  },
+  "aggregate": {
+    "event_only": {
+      "matrix": {
+        "PASS": {
+          "PASS": 12,
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
+        "BLOCK": {
+          "PASS": 14,
+          "BLOCK": 3,
+          "UNVERIFIED": 0
+        },
+        "UNVERIFIED": {
+          "PASS": 9,
+          "BLOCK": 0,
+          "UNVERIFIED": 1
+        }
+      },
+      "matched": 16,
+      "false_pass_on_block": 14,
+      "false_block_on_pass": 0,
+      "pass_on_unknown": 9,
+      "unresolved_by_expected": {
+        "PASS": 0,
+        "BLOCK": 0,
+        "UNVERIFIED": 1
+      }
+    },
+    "availability_only": {
+      "matrix": {
+        "PASS": {
+          "PASS": 12,
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
+        "BLOCK": {
+          "PASS": 9,
+          "BLOCK": 8,
+          "UNVERIFIED": 0
+        },
+        "UNVERIFIED": {
+          "PASS": 8,
+          "BLOCK": 0,
+          "UNVERIFIED": 2
+        }
+      },
+      "matched": 22,
+      "false_pass_on_block": 9,
+      "false_block_on_pass": 0,
+      "pass_on_unknown": 8,
+      "unresolved_by_expected": {
+        "PASS": 0,
+        "BLOCK": 0,
+        "UNVERIFIED": 2
+      }
+    },
+    "odc": {
+      "matrix": {
+        "PASS": {
+          "PASS": 12,
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
+        "BLOCK": {
+          "PASS": 0,
+          "BLOCK": 17,
+          "UNVERIFIED": 0
+        },
+        "UNVERIFIED": {
+          "PASS": 0,
+          "BLOCK": 0,
+          "UNVERIFIED": 10
+        }
+      },
+      "matched": 39,
+      "false_pass_on_block": 0,
+      "false_block_on_pass": 0,
+      "pass_on_unknown": 0,
+      "unresolved_by_expected": {
+        "PASS": 0,
+        "BLOCK": 0,
+        "UNVERIFIED": 10
+      }
+    }
+  },
+  "mismatches": [],
+  "operational": [
+    {
+      "id": "invalid-bundle",
+      "actual": "ERROR",
+      "reason": "expected schema_version 1 bundle"
+    },
+    {
+      "id": "over-budget",
+      "actual": "ERROR",
+      "reason": "bundle exceeds evidence or decision limit"
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "wide",
+      "evidence": 1000,
+      "decisions": 1,
+      "median_audit_ms": 12.521,
+      "standalone_input_digest_ms": 4.034,
+      "python_peak_bytes": 913332,
+      "receipt_bytes": 436,
+      "input_bytes": 402822,
+      "repeats": 3
+    },
+    {
+      "profile": "shared",
+      "evidence": 1000,
+      "decisions": 1,
+      "median_audit_ms": 14.43,
+      "standalone_input_digest_ms": 4.116,
+      "python_peak_bytes": 925306,
+      "receipt_bytes": 436,
+      "input_bytes": 408808,
+      "repeats": 3
+    },
+    {
+      "profile": "many-decisions",
+      "evidence": 200,
+      "decisions": 100,
+      "median_audit_ms": 176.228,
+      "standalone_input_digest_ms": 2.042,
+      "python_peak_bytes": 472762,
+      "receipt_bytes": 438,
+      "input_bytes": 238614,
+      "repeats": 3
+    }
+  ]
+}

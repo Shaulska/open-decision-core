@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy": "temporal-evidence-v0.3",
+  "policy": "temporal-evidence-v0.4",
   "input_sha256": "84f6880ed2719820981c9c0b6fd81181e386716177de4be24416c450a26d53b5",
   "status": "PASS",
   "counts": {
@@ -10,5 +10,5 @@
   "decisions": 1,
   "findings": [],
   "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-  "receipt_sha256": "4492e4738288244774b53d512b131c2108bbb725934e4263a99dd20106f099ae"
+  "receipt_sha256": "ebbe975ee2538b34a9ed6c7cac65cc895a6e27308fab54af142a6b295207cb7f"
 }
