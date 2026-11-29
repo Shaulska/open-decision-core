@@ -1,4 +1,4 @@
-# Controlled comparison (v0.4 development)
+# Controlled comparison (v0.4.0)
 
 ## Question and scope
 

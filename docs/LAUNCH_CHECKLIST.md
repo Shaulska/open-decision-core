@@ -1,16 +1,16 @@
-# Launch checklist · 0.3.0
+# v0.4.0 experimental release checklist
 
-The owner approved the name Open Decision Core, Apache-2.0 and publication of this repository. This is an experimental MVP, not a production security certification. The static demo selects real Python-generated receipts for a fixed set of cases; no user data upload or live execution.
+v0.3.0 is already public; preserve its immutable tag and original receipts.
+The following steps apply only to this repository.
 
-## Release sequence
+- [x] Owner-approved name, Apache-2.0, public source. No PyPI publication.
+- [x] P0 portable replay and repeated IDs; new policy identity and regression tests.
+- [x] Pinned UCI pilot and controlled comparison reproduced in CI, documented limitations.
+- [x] Version metadata, updated quickstart, notes, generated site, external pilot guide.
+- [ ] Pass final release-candidate CI, including clean wheel installation, all precomputed browser exports, and regression checks.
+- [ ] Merge reviewed candidate to main, then create GitHub tag v0.4.0 on the verified main commit and publish as a pre-release (use RELEASE_NOTES.md).
+- [ ] Run **Publish project website (manual)** on main; verify actual published version and replay/export. No push/PR auto-deployment.
+- [ ] Independent unaided pilot, own user case, feedback; record only what happened.
+- [ ] Verify program eligibility and submit accurate application. Do not claim external adoption, production readiness or guaranteed acceptance.
 
-- [x] Approve project name and license. Root LICENSE, NOTICE and package metadata included. No PyPI publication or trademark clearance claimed.
-- [x] Prepare public-facing documentation, reproducible site and controlled real-data case study.
-- [ ] Verify release commit CI.
-- [ ] Review repository history, collaborator permissions and Actions logs in GitHub before changing visibility. Earlier commits and PR metadata may become visible.
-- [ ] Change this repository to Public in Settings (only this repository).
-- [ ] Settings → Pages → Build and deployment → Source: GitHub Actions. Run **Publish project website (manual)** on main and verify the deployed URL and replay/export. Push and PR do not deploy automatically.
-- [ ] Publish v0.3.0 release, marked pre-release/experimental MVP; request real developer feedback.
-- [ ] Submit an accurate application after verifying current program criteria and public access. No adoption numbers or acceptance guarantees are claimed.
-
-Independent review and larger external benchmarks remain pending. The existing development-side checks are not external validation.
+Review history, collaborators, data rights and secrets before tagging. No source authentication or production security certification claimed.

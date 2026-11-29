@@ -1,0 +1,47 @@
+name: Release candidate checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install setuptools==80.9.0 wheel==0.45.1
+      - name: Build wheel and install in isolated environment
+        run: |
+          python -m pip wheel --no-deps --no-build-isolation . -w "$RUNNER_TEMP/wheels"
+          python -m venv "$RUNNER_TEMP/odc-venv"
+          "$RUNNER_TEMP/odc-venv/bin/python" -m pip install --no-index --no-deps "$RUNNER_TEMP"/wheels/*.whl
+          cp examples/timely.json examples/demo.json examples/future-revision.json examples/unknown.json "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/odc-venv/bin/python" -I -c 'from importlib.metadata import version; import odc; assert version("open-decision-core-preview") == odc.__version__ == "0.4.0"'
+          "$RUNNER_TEMP/odc-venv/bin/odc" audit timely.json
+          "$RUNNER_TEMP/odc-venv/bin/odc" replay demo.json timely -o portable.json
+          rm demo.json
+          "$RUNNER_TEMP/odc-venv/bin/odc" verify-export portable.json
+          rc=0; "$RUNNER_TEMP/odc-venv/bin/odc" audit future-revision.json || rc=$?; test "$rc" -eq 2
+          rc=0; "$RUNNER_TEMP/odc-venv/bin/odc" audit unknown.json || rc=$?; test "$rc" -eq 3
+          "$RUNNER_TEMP/odc-venv/bin/python" -m pip check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-python-${{ matrix.python }}
+          path: ${{ runner.temp }}/wheels/*.whl
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m examples.browser_release_check

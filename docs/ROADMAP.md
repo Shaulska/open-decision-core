@@ -1,9 +1,9 @@
 # Roadmap and release gates
 
-1. Preview (implemented): JSON contract, exact evidence replay, temporal audit, basic split audit, CLI, deterministic receipts, offline tests, static report; v0.2 includes a curated six-release BEA benchmark and interactive replay; v0.3 hardens input/time semantics, bounds lineage traversal, and adds clean-install packaging checks.
-2. Initial open-source MVP: Apache-2.0 approved; release checks and publication steps in LAUNCH_CHECKLIST.md. Independent testing and expanded external datasets remain future work.
-3. Future: append-only evidence/outcome registry, adapters, robust fold validation, signed checkpoints and interactive dashboard.
-4. Policy module: risk/coverage, abstention and human review; independent labels, calibration, future holdout. No live actuation in preview.
-5. Research Lab: reproducible comparison of predictions and policies, calibration, uncertainty and drift. No claims of demonstrated model benefit yet.
+1. **Temporal Audit — experimental MVP v0.4.0:** JSON evidence contract, versioned receipts, portable replay, CLI/SDK, split checks, BEA demo, instrumented UCI lagged-feature pilot, controlled baselines and bounded runtime. v0.3.0 is retained for old receipts.
+2. **Next: independent pilot.** Obtain an unaided clean checkout, a user-authored case, documented friction and reproducible feedback. Improve the producer integration only where needed. No external usage is asserted before it occurs.
+3. **Future, gated by actual needs:** producer adapters, outcome registry, robust fold validation, optional signed checkpoints and dashboards. Avoid new storage/runtime dependencies without demonstrated demand.
+4. **Decision Policy (planned):** independent labels, risk/coverage, abstention, human review, calibrated risk on future holdouts. No live actuation in MVP.
+5. **Research Lab (planned):** independent outcome evaluation, calibration, uncertainty and drift. The controlled benchmark is not this future module and establishes no forecast benefit.
 
-Public release and application should follow measured results, real use and owner approval; acceptance into any grant program is not guaranteed.
+Application and public claims must reflect the demonstrated level of evidence. Acceptance into any grant program is not guaranteed.

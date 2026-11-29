@@ -1,4 +1,4 @@
-# BEA vintage replay: controlled real-data case study (v0.4 development)
+# BEA vintage replay: controlled real-data case study (v0.4.0)
 
 ## Question
 Can a declared decision use a particular version of a previously observed value at the specified cutoff? This demonstration is a temporal audit, not a forecasting backtest. The dates of decisions and their choice of version are constructed test cases; no actual historical decision is alleged.

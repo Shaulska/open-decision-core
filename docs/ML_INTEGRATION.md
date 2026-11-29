@@ -1,4 +1,4 @@
-# Controlled ML integration pilot (v0.4 development)
+# Controlled ML integration pilot (v0.4.0)
 
 This is an independently sourced dataset and a new ODC integration, not an
 independent external adoption or a faithful reproduction of every upstream
@@ -69,11 +69,9 @@ findings, cutoff, availability, parents, model version and fit scope.
 Example-side diagnostic context is supplementary, not a signed receipt.
 The workflow also removes the downloaded source and verifies all 15
 exported UCI artifacts using only their bundles and receipts.
-The full real-data result is established only by a successful real-data run.
+Recorded real-data run: [46269558714](https://github.com/Shaulska/open-decision-core/actions/runs/46269558714), 384 training rows, 15/15 expected verdicts and verified exports, 6 predictions and 9 withheld. The three selected dates were January 25, 26 and 29; January 27–28 were incomplete. No predictive accuracy or historical capture claim.
 
 ## Next
 
-Separate comparison against event-time and direct-availability baselines,
-late train labels and additional frozen scenarios in the Research & Benchmark
-phase. No claim about hidden lineage, actual historical data consumption,
+See the [controlled comparison](RESEARCH_BENCHMARK.md) for direct baselines, late train labels and additional regression challenges. No claim about hidden lineage, actual historical data consumption,
 future performance or independent developer feedback.

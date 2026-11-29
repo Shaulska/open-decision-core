@@ -10,7 +10,7 @@ Receipt: deterministic JSON digest of input and versioned findings, status, coun
 
 `split-check`: manifest with `fit_at`, `test_start`, optional nonnegative `embargo_seconds`, train/test arrays. Each row has `id`, `group`, `sample_at`; train rows also `label_available_at`. Checks chronology, overlapping IDs/groups, embargo. Does not prove preprocessing scope or unseen fit data.
 
-### v0.4 policy (development)
+### v0.4 policy
 
 Timestamps require explicit seconds and UTC offset (Z or ±HH:MM), with at most six fractional digits; -00:00 is not accepted as known offset. For MINUTE provider proxies, the stated minute is a half-open interval. A cutoff before its start is late, inside it is UNVERIFIED, and at or after its end is eligible under declared metadata. Missing lineage is UNVERIFIED, duplicate parents BLOCK. Audit caps: 10,000 evidence rows, 1,000 decisions, 1,000 references per row/decision, depth 128 and 100,000 traversal visits. Exceeding global limits raises ValueError, not PASS. Earlier policy receipts must be verified with their original version. Any repeated evidence ID is BLOCK, including identical copies; differing copies retain CONFLICTING_ID.
 
