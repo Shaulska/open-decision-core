@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     cases = json.loads((ROOT / "examples/bea/results.json").read_text())["cases"]
     with tempfile.TemporaryDirectory() as directory, sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(channel="chromium")
         for filename in ("examples/bea/index.html", "site/index.html"):
             page = browser.new_page(accept_downloads=True, viewport={"width": 1440, "height": 900})
             errors = []
@@ -25,8 +25,11 @@ def main():
                 page.select_option("#version", case["selected_stage"])
                 page.select_option("#mode", case["mode"])
                 assert page.locator("#verdict").inner_text() == case["receipt"]["status"], case["id"]
-                with page.expect_download() as download:
-                    page.click("#export")
+                try:
+                    with page.expect_download(timeout=15000) as download:
+                        page.click("#export")
+                except Exception as exc:
+                    raise AssertionError((filename, case["id"], page.url, errors)) from exc
                 target = Path(directory) / "export.json"
                 download.value.save_as(target)
                 export = json.loads(target.read_text())
