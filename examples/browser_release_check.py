@@ -14,11 +14,12 @@ def main():
     with tempfile.TemporaryDirectory() as directory, sync_playwright() as p:
         browser = p.chromium.launch(channel="chromium")
         for filename in ("examples/bea/index.html", "site/index.html"):
-            page = browser.new_page(accept_downloads=True, viewport={"width": 1440, "height": 900})
-            errors = []
-            page.on("pageerror", lambda err: errors.append(str(err)))
-            page.goto((ROOT / filename).as_uri())
             for case in cases:
+                # Isolate each user download from browser multi-download quotas.
+                page = browser.new_page(accept_downloads=True, viewport={"width": 1440, "height": 900})
+                errors = []
+                page.on("pageerror", lambda err: errors.append(str(err)))
+                page.goto((ROOT / filename).as_uri())
                 page.select_option("#mode", "PROVIDER_ASOF")
                 page.select_option("#quarter", case["quarter"])
                 page.select_option("#cutoff", case["cutoff_stage"])
@@ -36,11 +37,12 @@ def main():
                 assert export["receipt"] == case["receipt"]
                 assert export["bundle"]["decisions"] == [case["decision"]]
                 assert verify(export["bundle"], export["receipt"]), case["id"]
-            for width in (1440, 768, 390, 320):
-                page.set_viewport_size({"width": width, "height": 900})
-                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (filename, width)
-            assert not errors, errors
-            page.close()
+                assert not errors, errors
+                if case is cases[-1]:
+                    for width in (1440, 768, 390, 320):
+                        page.set_viewport_size({"width": width, "height": 900})
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (filename, width)
+                page.close()
             print(f"{filename}: {len(cases)} browser exports verified; 4 widths checked")
         browser.close()
 
