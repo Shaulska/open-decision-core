@@ -41,7 +41,7 @@ def main():
                 if case is cases[-1]:
                     for width in (1440, 768, 390, 320):
                         page.set_viewport_size({"width": width, "height": 900})
-                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (filename, width)
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (filename, width, page.evaluate("({width: innerWidth, scroll: document.documentElement.scrollWidth, elements: [...document.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>[e.tagName,e.id,e.className]).slice(0,20)})"))
                 page.close()
             print(f"{filename}: {len(cases)} browser exports verified; 4 widths checked")
         browser.close()
