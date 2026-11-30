@@ -126,5 +126,5 @@ class V04Tests(unittest.TestCase):
 
     def test_policy_identity_and_legacy_receipt(self):
         b = fixture(); r = audit(b)
-        self.assertEqual(r['policy'], 'temporal-evidence-v0.4')
+        self.assertEqual(r['policy'], 'temporal-evidence-v0.5')
         self.assertFalse(verify(b, dict(r, policy='temporal-evidence-v0.3')))

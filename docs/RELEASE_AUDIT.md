@@ -1,3 +1,5 @@
+> Historical v0.3.0 release audit; retained as an archival record. Not a statement of current v0.5 readiness.
+
 # Release candidate audit · 0.3.0 · 2026-11-27
 
 Historical record of the v0.3 candidate audit before owner approval. The owner later approved the project name, Apache-2.0 and public visibility; see LAUNCH_CHECKLIST.md for remaining actions.

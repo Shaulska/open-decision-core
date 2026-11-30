@@ -9,6 +9,11 @@ MAX_DECISIONS = 1000
 MAX_REFERENCES = 1000
 MAX_DEPTH = 128
 MAX_VISITS = 100000
+# Separate severity budgets ensure that a flood of unknowns cannot hide all
+# blocking diagnostics. Counters are complete, retained findings are samples.
+MAX_FINDINGS_PER_STATUS = 5000
+MAX_FINDING_BYTES_PER_STATUS = 2 * 1024 * 1024
+MAX_ID_BYTES = 1024
 ISO_TIME = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])")
 
 
@@ -19,7 +24,11 @@ def digest(value):
 def timestamp(value):
     if not isinstance(value, str) or not ISO_TIME.fullmatch(value) or value.endswith('-00:00'):
         raise ValueError('explicit RFC3339 timestamp required')
-    parsed = datetime.fromisoformat(value.replace('Z', '+00:00'))
+    # CPython 3.10 accepts only 3 or 6 fractional digits in fromisoformat.
+    # Normalize every accepted RFC3339 fraction without changing the input hash.
+    normalized = re.sub(r"\.([0-9]{1,6})(?=Z|[+-])",
+                        lambda m: "." + m.group(1).ljust(6, "0"), value)
+    parsed = datetime.fromisoformat(normalized.replace('Z', '+00:00'))
     if parsed.tzinfo is None or parsed.utcoffset() is None or 'T' not in value:
         raise ValueError('timezone-aware datetime required')
     return parsed.astimezone(timezone.utc)
@@ -46,10 +55,30 @@ def identity(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+def valid_id(value):
+    return (identity(value) and len(value) <= MAX_ID_BYTES
+            and len(value.encode('utf-8')) <= MAX_ID_BYTES)
+
+
 def audit(bundle):
     findings = []
+    counts = {'BLOCK': 0, 'UNVERIFIED': 0}
+    retained = dict.fromkeys(counts, 0)
+    retained_bytes = dict.fromkeys(counts, 0)
+
     def finding(code, status, record, decision=None):
-        findings.append(dict(code=code, status=status, record=record, decision=decision))
+        counts[status] += 1
+        if retained[status] >= MAX_FINDINGS_PER_STATUS:
+            return
+        item = dict(code=code, status=status, record=record, decision=decision)
+        # Include conservative indentation/comma overhead for the CLI pretty JSON.
+        size = len(json.dumps(item, indent=2, ensure_ascii=False,
+                              allow_nan=False).encode('utf-8')) + 32
+        if retained_bytes[status] + size > MAX_FINDING_BYTES_PER_STATUS:
+            return
+        findings.append(item)
+        retained[status] += 1
+        retained_bytes[status] += size
     if not isinstance(bundle, dict) or bundle.get('schema_version') != 1 or type(bundle.get('schema_version')) is not int:
         raise ValueError('expected schema_version 1 bundle')
     rows, decisions = bundle.get('evidence'), bundle.get('decisions')
@@ -61,7 +90,7 @@ def audit(bundle):
     visits = 0
     versions = {}
     for row in rows:
-        if not isinstance(row, dict) or not identity(row.get('id')):
+        if not isinstance(row, dict) or not valid_id(row.get('id')):
             finding('INVALID_EVIDENCE_ID', 'BLOCK', None); continue
         rid = row['id']
         if rid in evidence:
@@ -78,7 +107,7 @@ def audit(bundle):
         else: versions[key] = rid
     seen_decisions = set()
     for decision in decisions:
-        if not isinstance(decision, dict) or not identity(decision.get('id')):
+        if not isinstance(decision, dict) or not valid_id(decision.get('id')):
             finding('INVALID_DECISION_ID','BLOCK',None); continue
         did = decision['id']
         if did in seen_decisions:
@@ -88,7 +117,7 @@ def audit(bundle):
         except (ValueError, TypeError, OverflowError):
             finding('INVALID_DECISION_TIME','BLOCK',did,did); continue
         refs = decision.get('evidence_ids')
-        if not isinstance(refs,list) or not refs or len(refs)>MAX_REFERENCES or not all(identity(r) for r in refs) or len(set(refs)) != len(refs):
+        if not isinstance(refs,list) or not refs or len(refs)>MAX_REFERENCES or not all(valid_id(r) for r in refs) or len(set(refs)) != len(refs):
             finding('INVALID_EVIDENCE_REFS','BLOCK',did,did); continue
         if decision.get('mode') not in ('OBSERVED_REPLAY','PROVIDER_ASOF'):
             finding('DECISION_MODE_UNVERIFIED','UNVERIFIED',did,did)
@@ -159,10 +188,14 @@ def audit(bundle):
             parents = row.get('parents')
             if 'parents' not in row:
                 finding('MISSING_LINEAGE','UNVERIFIED',rid,did)
-            elif not isinstance(parents,list) or len(parents)>MAX_REFERENCES or not all(identity(p) for p in parents) or len(set(parents))!=len(parents): finding('INVALID_LINEAGE','BLOCK',rid,did)
+            elif not isinstance(parents,list) or len(parents)>MAX_REFERENCES or not all(valid_id(p) for p in parents) or len(set(parents))!=len(parents): finding('INVALID_LINEAGE','BLOCK',rid,did)
             else:
                 for parent in parents:
                     visit(parent, depth+1)
+                    # There is no single authoritative parent timestamp when
+                    # the registry has conflicting IDs or version keys.
+                    if parent in conflicted:
+                        continue
                     parent_row = evidence.get(parent, {})
                     try:
                         parent_start = timestamp(parent_row.get('available_at'))
@@ -179,9 +212,9 @@ def audit(bundle):
         for rid in refs: visit(rid)
     if not decisions: finding('NO_DECISIONS','UNVERIFIED',None)
     findings.sort(key=lambda f: (f['decision'] or '',f['record'] or '',f['code'],f['status']))
-    counts = {s:sum(f['status']==s for f in findings) for s in ('BLOCK','UNVERIFIED')}
+    omitted = {s: counts[s] - retained[s] for s in counts}
     status = 'BLOCK' if counts['BLOCK'] else 'UNVERIFIED' if counts['UNVERIFIED'] else 'PASS'
-    result = dict(schema_version=1,policy='temporal-evidence-v0.4',input_sha256=digest(bundle),status=status,counts=counts,decisions=len(decisions),findings=findings,scope='Declared temporal evidence only; no source authentication, predictive validation or action authorization.')
+    result = dict(schema_version=1,policy='temporal-evidence-v0.5',input_sha256=digest(bundle),status=status,counts=counts,decisions=len(decisions),findings=findings,findings_truncated=any(omitted.values()),omitted_findings=omitted,scope='Declared temporal evidence only; no source authentication, predictive validation or action authorization.')
     return dict(result,receipt_sha256=digest(result))
 
 
@@ -193,30 +226,78 @@ def verify(bundle, receipt):
         return False
 
 
-def replay(bundle, decision_id):
-    """Return exact referenced evidence closure and the associated audit (never latest)."""
-    matches=[d for d in bundle['decisions'] if isinstance(d,dict) and d.get('id')==decision_id]
-    if len(matches)!=1: raise ValueError('expected unique decision ID')
-    if not isinstance(matches[0].get('evidence_ids'),list) or not all(identity(x) for x in matches[0]['evidence_ids']): raise ValueError('invalid evidence references')
-    # Audit all IDs to avoid silently selecting an ambiguous version.
-    scoped=dict(bundle, decisions=matches)
-    receipt=audit(scoped)
+def _replay_views(bundle, decision):
     # Index all valid IDs, retaining duplicate rows for diagnostics.
     indexed = {}
     for row in bundle['evidence']:
-        if isinstance(row,dict) and identity(row.get('id')):
+        if isinstance(row,dict) and valid_id(row.get('id')):
             indexed.setdefault(row['id'], []).append(row)
-    ids=set(); pending=list(matches[0]['evidence_ids'])
+    refs = decision['evidence_ids']
+    if len(refs) > MAX_REFERENCES:
+        raise ValueError('replay exceeds reference limit')
+    ids = set(refs)
+    pending = list(dict.fromkeys(refs))
+    visits = len(refs)
     while pending:
-        rid=pending.pop()
-        if rid in ids: continue
-        ids.add(rid)
+        rid = pending.pop()
         for row in indexed.get(rid, []):
-            parents=row.get('parents')
-            if isinstance(parents,list): pending.extend(p for p in parents if identity(p))
-    return dict(bundle=scoped, decision=matches[0],
-                evidence=[r for r in bundle['evidence'] if isinstance(r,dict) and identity(r.get('id')) and r['id'] in ids],
-                receipt=receipt)
+            parents = row.get('parents')
+            # A malformed lineage list has no declared valid closure.
+            if not isinstance(parents, list) or len(parents) > MAX_REFERENCES:
+                continue
+            if not all(valid_id(p) for p in parents) or len(set(parents)) != len(parents):
+                continue
+            visits += len(parents)
+            if visits > MAX_VISITS:
+                raise ValueError('replay exceeds traversal limit')
+            for parent in parents:
+                if parent not in ids:
+                    ids.add(parent)
+                    pending.append(parent)
+    return dict(decision=decision,
+                evidence=[r for r in bundle['evidence'] if isinstance(r,dict) and valid_id(r.get('id')) and r['id'] in ids])
+
+
+def replay(bundle, decision_id):
+    """Return the full audited scope, checked diagnostic views and receipt."""
+    matches = [d for d in bundle['decisions'] if isinstance(d,dict) and d.get('id') == decision_id]
+    if not valid_id(decision_id) or len(matches) != 1:
+        raise ValueError('expected unique decision ID')
+    refs = matches[0].get('evidence_ids')
+    if not isinstance(refs, list) or not all(valid_id(x) for x in refs):
+        raise ValueError('invalid evidence references')
+    scoped = dict(bundle, decisions=matches)
+    receipt = audit(scoped)
+    return dict(bundle=scoped, **_replay_views(scoped, matches[0]), receipt=receipt)
+
+
+def export_views_match(export):
+    """Check optional redundant diagnostic views against the scoped input.
+
+    The minimal envelope (bundle + receipt) is valid without diagnostic views.
+    If one view is supplied, both must match exactly. This is not authentication.
+    """
+    if 'decision' not in export and 'evidence' not in export:
+        return True
+    bundle = export['bundle']
+    decisions = bundle['decisions']
+    if len(decisions) != 1 or 'decision' not in export or 'evidence' not in export:
+        return False
+    decision = decisions[0]
+    if not isinstance(decision, dict) or not isinstance(decision.get('evidence_ids'), list):
+        return False
+    if not all(valid_id(x) for x in decision['evidence_ids']):
+        return False
+    return digest(_replay_views(bundle, decision)) == digest(
+        dict(decision=export['decision'], evidence=export['evidence']))
+
+
+def verify_export(export):
+    """Verify a portable audit envelope and any supplied diagnostic views."""
+    try:
+        return verify(export['bundle'], export['receipt']) and export_views_match(export)
+    except (ValueError, KeyError, TypeError, OverflowError, RecursionError):
+        return False
 
 
 def split_check(manifest):

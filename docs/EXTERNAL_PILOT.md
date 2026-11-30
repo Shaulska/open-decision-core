@@ -1,5 +1,7 @@
 # External pilot: try Open Decision Core without the author
 
+**Version note:** v0.5 is under development; this protocol pins the prior source snapshot until the new tag and site are published. Do not mix policies.
+
 **Goal:** Find out whether the tool helps a real ML or data workflow, not whether
 you can reproduce our handpicked demo. Allow about 10–20 minutes. Python 3.10+
 is enough; no API key, account or mandatory dependency. No private data is needed.
@@ -8,7 +10,7 @@ is enough; no API key, account or mandatory dependency. No private data is neede
 
     git clone https://github.com/Shaulska/open-decision-core.git
     cd open-decision-core
-    git checkout v0.4.0  # after the release tag is published
+    git checkout 0dd88180abfc85f1c7e57e6957db08b4d4f46405  # frozen v0.4.0 source; use matching receipts
     git rev-parse HEAD
     python -m odc audit examples/timely.json
     python -m odc replay examples/demo.json timely -o replay.json

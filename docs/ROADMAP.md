@@ -1,9 +1,10 @@
 # Roadmap and release gates
 
-1. **Temporal Audit — experimental MVP v0.4.0:** JSON evidence contract, versioned receipts, portable replay, CLI/SDK, split checks, BEA demo, instrumented UCI lagged-feature pilot, controlled baselines and bounded runtime. v0.3.0 is retained for old receipts.
-2. **Next: independent pilot.** Obtain an unaided clean checkout, a user-authored case, documented friction and reproducible feedback. Improve the producer integration only where needed. No external usage is asserted before it occurs.
-3. **Future, gated by actual needs:** producer adapters, outcome registry, robust fold validation, optional signed checkpoints and dashboards. Avoid new storage/runtime dependencies without demonstrated demand.
-4. **Decision Policy (planned):** independent labels, risk/coverage, abstention, human review, calibrated risk on future holdouts. No live actuation in MVP.
-5. **Research Lab (planned):** independent outcome evaluation, calibration, uncertainty and drift. The controlled benchmark is not this future module and establishes no forecast benefit.
+1. **Temporal Audit v0.5 (development):** Core Reliability after the second automated review. Timestamp parsing, strict I/O, bounded finding output, ambiguous parent handling and replay view checks. Legacy v0.4.0 is frozen at `0dd88180abfc85f1c7e57e6957db08b4d4f46405`; v0.3.0 is retained.
+2. **Verification Lab:** rule catalog and regression/mutation coverage, cross-version golden receipts, metamorphic tests. Avoid claiming generic mutation score from hand-picked cases.
+3. **Developer Experience / Evidence SDK:** per-decision status, schema, explained findings, minimal producer/adapter with explicit capture semantics; no fabricated availability. Keep core dependency-free.
+4. **Real-world Research:** stronger lineage-aware baseline, preregistered vintage-based experiment, transparent limits and negative results. Existing controlled cases do not establish forecast benefit.
+5. **Release and human external pilot:** review all gates, tag verified main, sync Pages, configure private vulnerability reporting and repository metadata; obtain unaided user-authored examples and real feedback.
+6. **Deferred:** broader Decision Policy, Research Lab platform, signed checkpoints and large adapters until actual demand. No live actuation in MVP.
 
-Application and public claims must reflect the demonstrated level of evidence. Acceptance into any grant program is not guaranteed.
+Application and public claims must reflect demonstrated evidence. No guaranteed grant selection. An automated external review is not human adoption.

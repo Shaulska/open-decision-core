@@ -1,4 +1,18 @@
-# v0.4.0 — experimental Temporal Audit MVP
+# v0.5.0 development — not a published release
+
+First Core Reliability increment after the second automated review of v0.4.0:
+
+- Normalize accepted RFC3339 fractional seconds before parsing; golden receipts across Python 3.10–3.14 in CI.
+- Shared strict SDK/CLI loader, bounded depth and integer digits, optional UTF-8 BOM; reject duplicate keys, nonfinite values and lone surrogates.
+- Bounded finding samples by count and encoded size, full counters and explicit omitted counts. Never hide BLOCK behind truncation.
+- No timestamp comparison against conflicting parents. Clarified global registry checks, missing versus malformed evidence.
+- Verify optional replay views. Keep minimal browser export compatibility.
+- SPDX packaging metadata; new receipt policy v0.5; regenerated BEA and demo receipts. Frozen v0.4.0 source commit 0dd88180abfc85f1c7e57e6957db08b4d4f46405 remains available for legacy verification.
+- No external adoption or independently estimated accuracy claimed. The 24 original targeted mutations, full rule catalog, per-decision verdicts, producer integration, stronger baseline and real vintage research are still next steps. Public tag and Pages deployment are pending.
+
+---
+
+# v0.4.0 — historical experimental Temporal Audit source snapshot
 
 A focused revision after technical feedback, not a production certification.
 
