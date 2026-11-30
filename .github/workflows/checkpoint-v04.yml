@@ -1,0 +1,27 @@
+name: Archive immutable v0.4.0 checkpoint
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/checkpoint-v04.yml'
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '0dd88180abfc85f1c7e57e6957db08b4d4f46405'
+      - name: Verify and archive exact source
+        run: |
+          test "$(git rev-parse HEAD)" = '0dd88180abfc85f1c7e57e6957db08b4d4f46405'
+          mkdir -p "$RUNNER_TEMP/checkpoint"
+          git archive --format=zip --prefix=open-decision-core/ HEAD > "$RUNNER_TEMP/checkpoint/ODC_v0.4.0_source.zip"
+          git ls-tree -r HEAD > "$RUNNER_TEMP/checkpoint/git-tree.txt"
+          git show -s --format=fuller HEAD > "$RUNNER_TEMP/checkpoint/commit.txt"
+          cd "$RUNNER_TEMP/checkpoint"
+          sha256sum ODC_v0.4.0_source.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: odc-v04-source-checkpoint
+          path: ${{ runner.temp }}/checkpoint/
