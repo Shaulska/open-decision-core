@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy": "temporal-evidence-v0.4",
+  "policy": "temporal-evidence-v0.5",
   "input_sha256": "bab6b587218ae1c79c89ca690f31c7742bf1dfc6209c8a1b0309454523157687",
   "status": "BLOCK",
   "counts": {
@@ -34,6 +34,11 @@
       "decision": "unknown"
     }
   ],
+  "findings_truncated": false,
+  "omitted_findings": {
+    "BLOCK": 0,
+    "UNVERIFIED": 0
+  },
   "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-  "receipt_sha256": "24927d0c7d11c6cf8dc21cfe56d8b7016ce3a6afafd5ccdd87a9cc0ba5ef5138"
+  "receipt_sha256": "bc9a54e1673a19681911212f960de794086cd99bdcd13c29bc08ba8d0edaa37b"
 }

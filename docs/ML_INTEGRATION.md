@@ -1,3 +1,5 @@
+> Recorded results refer to v0.4 CI. v0.5 is a development branch; rerun this protocol for new receipts.
+
 # Controlled ML integration pilot (v0.4.0)
 
 This is an independently sourced dataset and a new ODC integration, not an

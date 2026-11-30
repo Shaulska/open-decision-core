@@ -1,0 +1,35 @@
+name: Verification Lab
+on:
+  pull_request:
+    paths:
+      - 'odc/**'
+      - 'tests/**'
+      - 'docs/RULES.md'
+      - 'examples/targeted_mutation.py'
+      - 'examples/verification_stress.py'
+      - '.github/workflows/verification-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  semantic-gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_rule_catalog.py' -v
+      - name: Targeted mutation reproduction
+        run: python -m examples.targeted_mutation --out verification/mutation.json
+      - name: Full visit budget under 256 MiB address space
+        run: |
+          mkdir -p verification
+          set -o pipefail
+          python -m examples.verification_stress | tee verification/stress.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-lab
+          path: verification/

@@ -23,7 +23,7 @@ jobs:
           "$RUNNER_TEMP/odc-venv/bin/python" -m pip install --no-index --no-deps "$RUNNER_TEMP"/wheels/*.whl
           cp examples/timely.json examples/demo.json examples/future-revision.json examples/unknown.json "$RUNNER_TEMP/"
           cd "$RUNNER_TEMP"
-          "$RUNNER_TEMP/odc-venv/bin/python" -I -c 'from importlib.metadata import version; import odc; assert version("open-decision-core-preview") == odc.__version__ == "0.4.0"'
+          "$RUNNER_TEMP/odc-venv/bin/python" -I -c 'from importlib.metadata import version; import odc; assert version("open-decision-core-preview") == odc.__version__ == "0.5.0.dev0"'
           "$RUNNER_TEMP/odc-venv/bin/odc" audit timely.json
           "$RUNNER_TEMP/odc-venv/bin/odc" replay demo.json timely -o portable.json
           rm demo.json

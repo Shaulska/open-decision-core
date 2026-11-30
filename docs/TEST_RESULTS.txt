@@ -1,3 +1,5 @@
+Historical v0.3.0 test log (56 tests); retained for provenance, not current results.
+
 test_all_expected (test_benchmark.BenchmarkTests.test_all_expected) ... ok
 test_checked_in_outputs (test_benchmark.BenchmarkTests.test_checked_in_outputs) ... ok
 test_deterministic (test_benchmark.BenchmarkTests.test_deterministic) ... ok

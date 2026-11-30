@@ -10,11 +10,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ReleaseTests(unittest.TestCase):
     def test_release_identity(self):
-        self.assertEqual(__version__, "0.4.0")
-        self.assertIn('version = "0.4.0"', (ROOT / "pyproject.toml").read_text())
+        self.assertEqual(__version__, "0.5.0.dev0")
+        self.assertIn('version = "0.5.0.dev0"', (ROOT / "pyproject.toml").read_text())
         for path in ("examples/bea/index.html", "site/index.html"):
             page = (ROOT / path).read_text()
-            self.assertIn("v0.4.0", page)
+            self.assertIn("v0.5 development", page)
             self.assertNotIn("v0.4 development", page)
             self.assertIn("verify-export", page)
 

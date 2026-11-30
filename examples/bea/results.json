@@ -144,7 +144,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "df9575556a938f6896a0d0f961d716fd700cc57eb4ee1d486967b644ba72ac17",
         "status": "PASS",
         "counts": {
@@ -153,8 +153,13 @@
         },
         "decisions": 1,
         "findings": [],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "1d4eae1b7bf94f87d9b88dd835f2bc2d1c214b97b03b68738d1134f1dde9d509"
+        "receipt_sha256": "ab013c8a8894c272d6de25b9f430152992fece484a4f2a47709f162a326cdc03"
       }
     },
     {
@@ -191,7 +196,7 @@
       "expected": "UNVERIFIED",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "701e0a3c462a959bf18a8b31fb9f0dfe0a3d618ae14b1d4a178bf971409dd1b7",
         "status": "UNVERIFIED",
         "counts": {
@@ -207,8 +212,13 @@
             "decision": "2024-Q1:advance:advance:OBSERVED_REPLAY"
           }
         ],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "4354bfdd92001ff20f8fa63afc4fafb15d0098cf7b4bdae52df187cc106e23df"
+        "receipt_sha256": "14d2068b8c42c0f05f47f2ea0b3873c14cfa00e821b30e4fd573803627b548b9"
       }
     },
     {
@@ -245,7 +255,7 @@
       "expected": "BLOCK",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "edcdaa15f6563a0caabe23caab2d83bc51f9cfd837f4a957edab8cf8874c1f8b",
         "status": "BLOCK",
         "counts": {
@@ -267,8 +277,13 @@
             "decision": "2024-Q1:advance:second:PROVIDER_ASOF"
           }
         ],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "f6669b935777680a7bd3cf6487b8deeee184fcd2e3953a570bb1b22594b15963"
+        "receipt_sha256": "dcfc25ed0ddad6ce9303592f01fa5cd9b8f42793971bd164c108e115b60578ce"
       }
     },
     {
@@ -305,7 +320,7 @@
       "expected": "BLOCK",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "bc77f7f69635a0a17bcad463cb773cace0786a8b2379b98801248bf01f855653",
         "status": "BLOCK",
         "counts": {
@@ -327,8 +342,13 @@
             "decision": "2024-Q1:advance:third:PROVIDER_ASOF"
           }
         ],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "e46b07cb2dd91012311f000aed9d35b443503eaf0d4994e6c6a84c0e271dce80"
+        "receipt_sha256": "505a3d12395dcf33831857908e217c04f98f21f41114ad5ef5045a65f3350d4f"
       }
     },
     {
@@ -365,7 +385,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "3787c6b2238f93c4c67ec46651f39132f75f1fb7fc1430c73d4bd50d092d5085",
         "status": "PASS",
         "counts": {
@@ -374,8 +394,13 @@
         },
         "decisions": 1,
         "findings": [],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "d1ae5625fc384198f9e4fa12a2184e405dfad5998f54a7d307bf064120e8ab19"
+        "receipt_sha256": "af8dd28bb9ebc84e3c9812dea61ac3f17dcd0bbe3878d537009dec5eba9f94ea"
       }
     },
     {
@@ -412,7 +437,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "383622a70f84da5cfa44da7ac95ee71ebef9fb66149d3b05a4c6aad2be9e23ad",
         "status": "PASS",
         "counts": {
@@ -421,8 +446,13 @@
         },
         "decisions": 1,
         "findings": [],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "9e70c55f3e4d30f2b9ddfc896f1c2928dae68a4f170bd8d667448051f3cd6ccc"
+        "receipt_sha256": "0b73eadc7a393358015be892354d7557c1699ec7e8923282fcb9b3fdba2ac7cc"
       }
     },
     {
@@ -459,7 +489,7 @@
       "expected": "UNVERIFIED",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "5f41d72423cd070d73c41a5d8be7dabeaf685ea4483aa974d96d51ba92ae0422",
         "status": "UNVERIFIED",
         "counts": {
@@ -475,8 +505,13 @@
             "decision": "2024-Q1:second:second:OBSERVED_REPLAY"
           }
         ],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "179b9f4c66c840626a273f1af73e7afe0acbda18205b557378bf1685d8c876dd"
+        "receipt_sha256": "94ccb2791655995ac068268a481a126da9bff7c11b6ba3902545f9c962ec10f7"
       }
     },
     {
@@ -513,7 +548,7 @@
       "expected": "BLOCK",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "e70ec73d801c55d61845403bb2485d24aac5939a432794b08d35441cca27fc90",
         "status": "BLOCK",
         "counts": {
@@ -535,8 +570,13 @@
             "decision": "2024-Q1:second:third:PROVIDER_ASOF"
           }
         ],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "52426cf3bc7a4c12764c8e050323bb57215e4cdcb4c7fad1f367602df2b7f3da"
+        "receipt_sha256": "21f430710aac79e7976311b2cb2ac11eb4107a99b6cf4a92ab9479899ed1601e"
       }
     },
     {
@@ -573,7 +613,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "f514e76a156b86522944bbac77a9444ddfb430cf4b7f2ec313438e545d96dd92",
         "status": "PASS",
         "counts": {
@@ -582,8 +622,13 @@
         },
         "decisions": 1,
         "findings": [],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "58f7e21b2381c5095e3843139d49c1646e21a328232f2304a1efb5cfec3d544c"
+        "receipt_sha256": "ce546e2451acde4fb61131c068a462446272e138948f29630450db2e9c558ebb"
       }
     },
     {
@@ -620,7 +665,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "56e025732ea7188bfd4422764016a3b9d716a0d2ea77495c6ecc9c2bf8daa642",
         "status": "PASS",
         "counts": {
@@ -629,8 +674,13 @@
         },
         "decisions": 1,
         "findings": [],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "8b9b46b73993fb7acbc8c860192dcd4f10e7a63f3b67cf21d2ccc28df818b197"
+        "receipt_sha256": "eac9646757487e2584a114d74900c5fa77413c59f5d713c7536cfabf97c7bd4c"
       }
     },
     {
@@ -667,7 +717,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "30b638dc0fa08c57f93ab0e2ae84a8004991115ca5ced3184b3daec582829c5c",
         "status": "PASS",
         "counts": {
@@ -676,8 +726,13 @@
         },
         "decisions": 1,
         "findings": [],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "ce33338eac13c20ff7afee89ab1d34de6393d2f2ff42a944376756a6a3e2445d"
+        "receipt_sha256": "ec3118b69eeb96690331ca84f043d56b6fcbe1cbcb9b77541c3327d839c740eb"
       }
     },
     {
@@ -714,7 +769,7 @@
       "expected": "UNVERIFIED",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "24169f453b7d2255677eb5bce3d3eef42ea155121ca692059aecf02ebfd0840e",
         "status": "UNVERIFIED",
         "counts": {
@@ -730,8 +785,13 @@
             "decision": "2024-Q1:third:third:OBSERVED_REPLAY"
           }
         ],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "f7c1b5f31253efdbfa65a3baf14826fefb1bc1567d606d4474c0cb6595ef7a71"
+        "receipt_sha256": "6f13680817a93702936bc6c1b1229aaf7d8460941af87d24206993a1fe34cfa4"
       }
     },
     {
@@ -768,7 +828,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "e4263969507d06e651389f4f5de5652a628e2a5dfa69f20ec4d4811b20f4ab60",
         "status": "PASS",
         "counts": {
@@ -777,8 +837,13 @@
         },
         "decisions": 1,
         "findings": [],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "7b056e4967f73fb63e5b9a43743d6932493bd14a29b1392269b1c99aaa903deb"
+        "receipt_sha256": "32e8792c151970a7cc62d7d4301bf527e1b69c77f4b2d1422934596855f456d7"
       }
     },
     {
@@ -815,7 +880,7 @@
       "expected": "UNVERIFIED",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "0377e7cd9db971a8aaa170dd3f48d4ab28306ce3a270c916b4a29bfa72828fa4",
         "status": "UNVERIFIED",
         "counts": {
@@ -831,8 +896,13 @@
             "decision": "2024-Q2:advance:advance:OBSERVED_REPLAY"
           }
         ],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "56e8e932209330e1e6f7b2d3816016b73632db688b1a51bf079930c52a4f4392"
+        "receipt_sha256": "b8c69345436e0c8fe6f1b769233953b9b7eda3bdf0e5a822be09de732670bae5"
       }
     },
     {
@@ -869,7 +939,7 @@
       "expected": "BLOCK",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "8c8b1df86344598df4c138e855e63cbdfbee3715162391e95c295bf2e4b5a69c",
         "status": "BLOCK",
         "counts": {
@@ -891,8 +961,13 @@
             "decision": "2024-Q2:advance:second:PROVIDER_ASOF"
           }
         ],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "72f0916d9a1eac4bfbb453f9a1ceb686ba51ce686d40997c89daadd48a258162"
+        "receipt_sha256": "54f0573d55fda6d59bff69762e191289a1a05c410859e57507472c6d210c8440"
       }
     },
     {
@@ -929,7 +1004,7 @@
       "expected": "BLOCK",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "a65e62b447e108d9e5d67b0b35b45672d478fb6c94651bd94ed17f70b12e185a",
         "status": "BLOCK",
         "counts": {
@@ -951,8 +1026,13 @@
             "decision": "2024-Q2:advance:third:PROVIDER_ASOF"
           }
         ],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "048ef87600d7df7807e214a0e335325cdf744b9d06d9542d1362db5c53878b25"
+        "receipt_sha256": "06bec9d326c78c8e62a3549d9f0c61b1bba1e7bc58443bac98349e30562c11c2"
       }
     },
     {
@@ -989,7 +1069,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "1d5245d6b571da7635a59e40b4c6ca239fdcf29031c75791a78e034e27ec5691",
         "status": "PASS",
         "counts": {
@@ -998,8 +1078,13 @@
         },
         "decisions": 1,
         "findings": [],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "40a677661f2ca07397398914bc9e6d89337f292aa4c42d2e0b8ed4189d020b30"
+        "receipt_sha256": "b55ada9d04a890b0fbbd552ccffe39b24524f2dbb1716a649805512ff92117eb"
       }
     },
     {
@@ -1036,7 +1121,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "c2856d4a55857e659fe720563a4ac824a71318837f25cd3a901a6f12adfab39e",
         "status": "PASS",
         "counts": {
@@ -1045,8 +1130,13 @@
         },
         "decisions": 1,
         "findings": [],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "58c5dd148d891e638556699cab5097c2db04fde1e6e40673ed044d337eb35594"
+        "receipt_sha256": "80bb46af8fd2c7bb80b97ea941be40e309b8a4158d84856d71bd4986516ddebb"
       }
     },
     {
@@ -1083,7 +1173,7 @@
       "expected": "UNVERIFIED",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "1047cc570509e99e4e5bff161c7f1baf373fe6168257ef16b699365b03b28a43",
         "status": "UNVERIFIED",
         "counts": {
@@ -1099,8 +1189,13 @@
             "decision": "2024-Q2:second:second:OBSERVED_REPLAY"
           }
         ],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "ce7595d81504b84f1665cc499d03d53a8102fe6babbfc47552fe2e076ee00b4f"
+        "receipt_sha256": "db225e8e14106f7a1416be7e622fc37b1b2fcd2b62c06d06a0b1866f7d20dec4"
       }
     },
     {
@@ -1137,7 +1232,7 @@
       "expected": "BLOCK",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "c93b5e51ea7644ec8e4a895586813eaac86263749d2fc959af6d5ab436f6d6e0",
         "status": "BLOCK",
         "counts": {
@@ -1159,8 +1254,13 @@
             "decision": "2024-Q2:second:third:PROVIDER_ASOF"
           }
         ],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "9affed3fabdcb7a66af6c641ef46b71fe94dfcd24d91985df290de94427b5a42"
+        "receipt_sha256": "f1ba2c4a9827e9e3f2237ff5848ec74dbc79fb549366c05b8c25905a47ca7c2f"
       }
     },
     {
@@ -1197,7 +1297,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "2a06429ae7228e0e8ef35b2f4b644a74dc6c3d1492d81c0fa709db49f4131a5d",
         "status": "PASS",
         "counts": {
@@ -1206,8 +1306,13 @@
         },
         "decisions": 1,
         "findings": [],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "c0a3d78ba55045c4c97b554a5df2ba091196102bf45bb0798bd48001b9dab84c"
+        "receipt_sha256": "de8fe51df1f05240ef8d6d0bbf2b939ccfe72d676e67b70fbead0c793ec0ecdc"
       }
     },
     {
@@ -1244,7 +1349,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "4922df04494b38e85616892e672e4542a7c963b324526bcbf85e1fd301ca2c20",
         "status": "PASS",
         "counts": {
@@ -1253,8 +1358,13 @@
         },
         "decisions": 1,
         "findings": [],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "9b7eeeb32d50fa513087acfec2b26be5cebc1ae078179a20166db75f67f8dd25"
+        "receipt_sha256": "79bdb7cdb3dc4bb02b2ecef5e9584b275cc79416831388d193283bdc4fb034a3"
       }
     },
     {
@@ -1291,7 +1401,7 @@
       "expected": "PASS",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "a2b83a53a1e4425793109330a2ce10c7344829ec00ab833432a78e12129081ce",
         "status": "PASS",
         "counts": {
@@ -1300,8 +1410,13 @@
         },
         "decisions": 1,
         "findings": [],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "be4d33daac0fc576b7d67988e1ed3c82d44f8a313e62eea84528e785138f4bee"
+        "receipt_sha256": "19173d8f410d5beb343cece1c9daa11c3e80f21a20bdced6be913f84c1eb21dc"
       }
     },
     {
@@ -1338,7 +1453,7 @@
       "expected": "UNVERIFIED",
       "receipt": {
         "schema_version": 1,
-        "policy": "temporal-evidence-v0.4",
+        "policy": "temporal-evidence-v0.5",
         "input_sha256": "71a7f3627545d485ac6f58e68da07a92cfa496b68b5db38f189467436fee5f9b",
         "status": "UNVERIFIED",
         "counts": {
@@ -1354,8 +1469,13 @@
             "decision": "2024-Q2:third:third:OBSERVED_REPLAY"
           }
         ],
+        "findings_truncated": false,
+        "omitted_findings": {
+          "BLOCK": 0,
+          "UNVERIFIED": 0
+        },
         "scope": "Declared temporal evidence only; no source authentication, predictive validation or action authorization.",
-        "receipt_sha256": "157323d3dce9f4876a4a96c4a0ac5cb5985f915e80332e261071d4110a4380cf"
+        "receipt_sha256": "3346210ed78bcbba15ffda314174c7d21016bc7b3071af441778bdb23d0a278e"
       }
     }
   ],
