@@ -51,3 +51,14 @@ python -m examples.verification_stress
 
 The dedicated CI job saves observed results. Results are only established
 after a successful run; previous v0.4 review reported 10/24 killed.
+
+## Recorded CI result — 2026-11-30
+
+[Tested commit `6312af5ea874f9b9de938b4344d957e70e2c7464`](https://github.com/Shaulska/open-decision-core/commit/6312af5ea874f9b9de938b4344d957e70e2c7464); [Verification Lab run 46373330435](https://github.com/Shaulska/open-decision-core/actions/runs/46373330435).
+
+- 59 semantic tests per mutation run; 145 offline tests on Python 3.10–3.14.
+- All 24 original mutation targets executed: 23 killed, 1 equivalent (M10), 0 non-equivalent survivors. No claim of a general mutation score. The historical review found 10 killed and 14 surviving on v0.4; the suites are different and curated.
+- Full-budget stress: 100,000 visits, BLOCK, 700,000 blocking and 400,100 unverified findings counted; 10,000 retained, 1,251,613 serialized receipt bytes, 28,020 KiB peak RSS under a 268,435,456-byte address-space limit; audit 1.299 seconds; recomputation verified. Single hosted Linux run, not an upper bound on every possible workload.
+- The prior pinned UCI pilot, controlled comparison, clean wheel installs and 48 browser exports also passed at the tested commit. No engine or receipt-policy changes in this phase.
+
+The full mutation and stress JSON reports are available as the run's verification-lab artifact (retention-limited); the maintainer retains a separate archival copy.
