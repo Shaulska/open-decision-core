@@ -92,6 +92,10 @@ Read the [methodology and limitations](docs/BEA_BENCHMARK.md).
 | Decision Policy | Planned | Empirically evaluate risk, abstention and human review policies |
 | Research Lab | Planned | Independent outcome evaluation, calibration and reproducible research |
 
+## Verification Lab (development)
+
+[Diagnostic catalog](docs/RULES.md) · [Semantic fixtures and targeted mutation methodology](docs/VERIFICATION_LAB.md). Every emitted rule has an explicit test; targeted review mutations and full-budget stress are gated separately in CI.
+
 ## Trust boundaries
 
 PASS is not proof of source truth, historical existence, predictive accuracy, security or authorization. Provider publication times are proxies, not actual local receipt. Minute-level proxies have conservative interval semantics; unsupported precision is unverified. Hashes detect differences from retained originals, not malicious replacement of both input and receipt. Split checks only inspect declared manifests. Use trusted local inputs; do not expose the preview as an unauthenticated upload endpoint.
